@@ -1,0 +1,197 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:finq/controller/home/home_controller.dart';
+import 'package:finq/http/service/http_urls.dart';
+import 'package:finq/http/service/loader.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:loading_animation_widget/loading_animation_widget.dart';
+import 'package:shimmer/shimmer.dart';
+
+import '../../../core/colors/color_resources.dart';
+
+class HomeSectionThree extends StatelessWidget {
+  const HomeSectionThree({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 520.h,
+      child: Center(
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: GetBuilder<HomeController>(builder: (homeData) {
+              if (homeData.dashboardData == null) {
+                return Container();
+              } else {
+                return Row(
+                  children: List.generate(
+                    homeData.dashboardData!.news.length,
+                    (index) => Container(
+                      margin: EdgeInsets.only(left: 20.w),
+                      width: 270.w,
+                      decoration: BoxDecoration(
+                        boxShadow: [
+                          BoxShadow(
+                            color: ColorResources.color670C38.withOpacity(0.3),
+                            spreadRadius: 3,
+                            blurRadius: 3,
+                            offset: const Offset(0, 0),
+                          ),
+                        ],
+                        color: ColorResources.colorWhite,
+                        borderRadius: BorderRadius.circular(20.r),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          customCachedImageNetwork(
+                            imgUrl:
+                                '${HttpUrls.newsImageBaseUrl}${homeData.dashboardData!.news[index].image}',
+                            height: 200.h,
+                            width: Get.width,
+                            borderRadius: 20.r,
+                          ),
+                          // Container(
+                          //   height: 200.h,
+                          //   width: Get.width,
+                          //   decoration: BoxDecoration(
+                          //     borderRadius: BorderRadius.only(
+                          //         topLeft: Radius.circular(20.r),
+                          //         topRight: Radius.circular(20.r)),
+                          //     image: DecorationImage(
+                          //         fit: BoxFit.cover,
+                          //         image: CachedNetworkImage(
+                          //           imageUrl:
+                          //               '${HttpUrls.newsImageBaseUrl}${homeData.dashboardData!.news[index].image}',
+                          //         ) as ImageProvider
+
+                          //         //  NetworkImage(
+                          //         //     ),
+                          //         ),
+                          //   ),
+                          // ),
+                          SizedBox(
+                            height: 15.h,
+                          ),
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 15.w),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                Icon(
+                                  Icons.person,
+                                  size: 18.sp,
+                                  color: ColorResources.color670C38,
+                                ),
+                                SizedBox(
+                                  width: 10.w,
+                                ),
+                                Text(
+                                    homeData.dashboardData!.news[index]
+                                        .categoryName,
+                                    style: TextStyle(
+                                        color: ColorResources.color670C38,
+                                        fontSize: 14.sp,
+                                        fontWeight: FontWeight.w400)),
+                              ],
+                            ),
+                          ),
+                          SizedBox(
+                            height: 15.h,
+                          ),
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 15.w),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  homeData.dashboardData!.news[index].title,
+                                  style: TextStyle(
+                                      color: ColorResources.color670C38,
+                                      fontSize: 16.sp,
+                                      fontWeight: FontWeight.w500),
+                                ),
+                                SizedBox(
+                                  height: 15.h,
+                                ),
+                                Text(
+                                  homeData.dashboardData!.news[index].contant,
+                                  maxLines: 4,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                      color: ColorResources.colorBlack,
+                                      fontSize: 14.sp,
+                                      fontWeight: FontWeight.w400),
+                                ),
+                                SizedBox(
+                                  height: 30.h,
+                                ),
+                                Text(
+                                  'Read More >>',
+                                  style: TextStyle(
+                                      color: ColorResources.colorBlue,
+                                      fontSize: 14.sp),
+                                )
+                              ],
+                            ),
+                          )
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              }
+            }),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class customCachedImageNetwork extends StatelessWidget {
+  const customCachedImageNetwork({
+    super.key,
+    required this.imgUrl,
+    required this.height,
+    required this.width,
+    required this.borderRadius,
+  });
+
+  final String imgUrl;
+  final double height;
+  final double width;
+  final double borderRadius;
+
+  @override
+  Widget build(BuildContext context) {
+    return CachedNetworkImage(
+      imageUrl: imgUrl,
+      imageBuilder: (context, imageProvider) => Container(
+        height: height,
+        width: width,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(borderRadius), topRight: Radius.circular(borderRadius)),
+          image: DecorationImage(
+            image: imageProvider,
+            fit: BoxFit.cover,
+          ),
+        ),
+      ),
+      placeholder: (context, url) => Shimmer.fromColors(
+        baseColor: Colors.grey[300]!,
+        highlightColor: Colors.grey[100]!,
+        child: Container(
+          width: width,
+          height: height,
+          color: Colors.white,
+        ),
+      ),
+      errorWidget: (context, url, error) => Icon(Icons.error),
+    );
+  }
+}

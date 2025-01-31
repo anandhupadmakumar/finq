@@ -1,0 +1,10 @@
+class HttpUrls {
+  static String baseUrl = 'https://finq.dishasoft.com/api';
+  static String registration = '/registration';
+  static String login = '/login';
+  static String imageBaseUrl = 'https://finq.dishasoft.com/public/';
+  static String newsImageBaseUrl = 'https://finq.dishasoft.com/';
+  static String dashboard = '/dashboard';
+  static String offers = '/offers';
+
+}
