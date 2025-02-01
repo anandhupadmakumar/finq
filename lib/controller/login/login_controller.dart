@@ -79,6 +79,10 @@ class LoginController extends GetxController {
               '${loginData?.user.firstname} ${loginData!.user.lastname}');
         }
 
+        qatarIdController.clear();
+        passwordController.clear();
+        
+
         Get.offAll(() => BottomNavigationScreen());
       }
     } catch (e) {

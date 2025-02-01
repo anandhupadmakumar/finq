@@ -23,7 +23,7 @@ class HomeGridContainer extends StatelessWidget {
       child: Container(
           margin: EdgeInsets.only(left: 10.w),
           // padding: EdgeInsets.all(10.w),
-          height: 80.h,
+          height: 80.w,
           width: 80.w,
           decoration: BoxDecoration(
               color: ColorResources.colorWhite,
@@ -41,12 +41,12 @@ class HomeGridContainer extends StatelessWidget {
             children: [
               Container(
                 width: 40.w,
-                height: 40.h,
+                height: 40.w,
                 child:
                     Icon(imgIcon, color: ColorResources.color670C38, size: 30.sp),
               ),
               SizedBox(
-                height: 10.h,
+                height: 10.w,
               ),
               SizedBox(
                 // width: 169.w,

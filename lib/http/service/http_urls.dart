@@ -6,5 +6,12 @@ class HttpUrls {
   static String newsImageBaseUrl = 'https://finq.dishasoft.com/';
   static String dashboard = '/dashboard';
   static String offers = '/offers';
+  static String teams = '/teams';
+  static String events = '/events';
 
+  static String blogs = '/blogs';
+  static String news = '/news';
+  static String logout = '/logout';
+  static String link = '/link';
+  static String resetPassword = '/resetpassword';
 }

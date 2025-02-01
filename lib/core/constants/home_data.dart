@@ -3,19 +3,22 @@ import 'package:finq/view/our_team/our_team_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import '../../view/blogs/blogs_screen.dart';
+import '../../view/events/event_screen.dart';
+
 List<Map<String, dynamic>> homeData = [
   {
     'title': 'Our Team',
     'icon': Icons.group,
     'function': () {
-      Get.to(() => OurTeamScreen());
+      Get.to(() => const OurTeamScreen());
     }
   },
   {
     'title': 'Events',
     'icon': Icons.event,
     'function': () {
-      Get.to(() => OurTeamScreen());
+      Get.to(() => const EventScreen());
     }
   },
   {
@@ -29,7 +32,7 @@ List<Map<String, dynamic>> homeData = [
     'title': 'Blogs',
     'icon': Icons.article,
     'function': () {
-      Get.to(() => OurTeamScreen());
+      Get.to(() => const BlogsScreen());
     }
   },
   // {

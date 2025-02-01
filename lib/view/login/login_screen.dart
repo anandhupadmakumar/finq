@@ -107,9 +107,6 @@ class LoginScreen extends StatelessWidget {
                   if (loginController.formKey.currentState?.validate() ==
                       true) {
                     loginController.login(context);
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Processing Data')),
-                    );
                   }
                 },
               ),

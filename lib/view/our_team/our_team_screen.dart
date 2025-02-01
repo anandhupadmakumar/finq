@@ -1,12 +1,28 @@
+import 'package:finq/controller/our_team/our_team_controller.dart';
 import 'package:finq/core/colors/color_resources.dart';
+import 'package:finq/http/service/http_urls.dart';
+import 'package:finq/view/home/widgets/home_section_three.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 
 import '../widgets/custom_appbar.dart';
 
-class OurTeamScreen extends StatelessWidget {
+class OurTeamScreen extends StatefulWidget {
   const OurTeamScreen({super.key});
+
+  @override
+  State<OurTeamScreen> createState() => _OurTeamScreenState();
+}
+
+class _OurTeamScreenState extends State<OurTeamScreen> {
+  final OurTeamController ourTeamController = Get.put(OurTeamController());
+  @override
+  void initState() {
+    ourTeamController.teamApi(context);
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -29,64 +45,225 @@ class OurTeamScreen extends StatelessWidget {
             SizedBox(
               height: 20.h,
             ),
-            GridView.builder(
-              padding: EdgeInsets.symmetric(horizontal: 20.w),
-              physics: const NeverScrollableScrollPhysics(),
-              shrinkWrap: true,
-              itemCount: 5,
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  mainAxisSpacing: 15.w,
-                  crossAxisSpacing: 15.w),
-              itemBuilder: (context, index) {
-                return Container(
-                  width: 100.w,
-                  height: 100.w,
-                  decoration: BoxDecoration(
-                      color: ColorResources.colorWhite,
-                      boxShadow: [
-                        BoxShadow(
-                          color: ColorResources.color670C38.withOpacity(0.4),
-                          spreadRadius: 2,
-                          blurRadius: 3,
-                          offset: const Offset(0, 0),
-                        ),
-                      ],
-                      borderRadius: BorderRadius.circular(20.r)),
-                  child: Column(
-                    children: [
-                      SizedBox(
-                        height: 15.h,
+            GetBuilder<OurTeamController>(builder: (teamData) {
+              return teamData.teamsData != null
+                  ? Wrap(
+                      spacing: 20.w,
+                      runSpacing: 20.w,
+                      children: List.generate(
+                        teamData.teamsData!.presidents.length,
+                        (index) {
+                          return Container(
+                            // height: 500,
+                            decoration: BoxDecoration(
+                                color: ColorResources.colorWhite,
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: ColorResources.color670C38
+                                        .withOpacity(0.4),
+                                    spreadRadius: 2,
+                                    blurRadius: 3,
+                                    offset: const Offset(0, 0),
+                                  ),
+                                ],
+                                borderRadius: BorderRadius.circular(20.r)),
+                            child: Column(
+                              children: [
+                                SizedBox(
+                                  height: 15.h,
+                                ),
+
+                                customCachedImageNetwork(
+                                    imgUrl:
+                                        '${HttpUrls.newsImageBaseUrl}${teamData.teamsData!.presidents[index].image}',
+                                    height: 100.h,
+                                    width: 160.w,
+                                    boxFit: BoxFit.contain,
+                                    borderRadius: 0),
+                                // Container(
+                                //   height: 100.h,
+                                //   width: 100.w,
+                                //   decoration: const BoxDecoration(
+                                //       image: DecorationImage(
+                                //           image: AssetImage('assets/bejoy.jpg'))),
+                                // ),
+                                Text(teamData.teamsData!.presidents[index].name,
+                                    style: TextStyle(
+                                        color: ColorResources.colorBlack,
+                                        fontSize: 16.sp,
+                                        fontWeight: FontWeight.w500)),
+                                Text(
+                                    teamData
+                                        .teamsData!.presidents[index].position,
+                                    style: TextStyle(
+                                        color: ColorResources.colorBlack,
+                                        fontSize: 14.sp,
+                                        fontWeight: FontWeight.w400)),
+                                Text(
+                                  '${teamData.teamsData!.presidents[index].tentureStart.year} - ${teamData.teamsData!.presidents[index].tentureEnd.year}',
+                                  style: TextStyle(
+                                      color: ColorResources.colorBlack,
+                                      fontSize: 14.sp,
+                                      fontWeight: FontWeight.w500),
+                                ),
+                                SizedBox(
+                                  height: 15.h,
+                                ),
+                              ],
+                            ),
+                          );
+                        },
                       ),
-                      Container(
-                        height: 100.h,
-                        width: 100.w,
-                        decoration: const BoxDecoration(
-                            image: DecorationImage(
-                                image: AssetImage('assets/bejoy.jpg'))),
-                      ),
-                      Text('Bejoy Chacko',
-                          style: TextStyle(
-                              color: ColorResources.colorBlack,
-                              fontSize: 16.sp,
-                              fontWeight: FontWeight.w500)),
-                      Text('Founder President',
-                          style: TextStyle(
-                              color: ColorResources.colorBlack,
-                              fontSize: 14.sp,
-                              fontWeight: FontWeight.w400)),
-                      Text(
-                        '2000-2002',
-                        style: TextStyle(
-                            color: ColorResources.colorBlack,
-                            fontSize: 14.sp,
-                            fontWeight: FontWeight.w500),
-                      )
-                    ],
-                  ),
-                );
-              },
+                    )
+                  : Container();
+            }),
+            SizedBox(
+              height: 20.sp,
             ),
+            Center(
+              child: Text('Founders',
+                  style: TextStyle(
+                      color: ColorResources.colorBlack,
+                      fontSize: 16.sp,
+                      fontWeight: FontWeight.w500)),
+            ),
+            SizedBox(
+              height: 20.h,
+            ),
+            GetBuilder<OurTeamController>(builder: (teamData) {
+              return teamData.teamsData != null
+                  ? Wrap(
+                      spacing: 20.w,
+                      runSpacing: 20.w,
+                      children: List.generate(
+                        teamData.teamsData!.founders.length,
+                        (index) => Container(
+                          decoration: BoxDecoration(
+                              color: ColorResources.colorWhite,
+                              boxShadow: [
+                                BoxShadow(
+                                  color: ColorResources.color670C38
+                                      .withOpacity(0.4),
+                                  spreadRadius: 2,
+                                  blurRadius: 3,
+                                  offset: const Offset(0, 0),
+                                ),
+                              ],
+                              borderRadius: BorderRadius.circular(20.r)),
+                          child: Column(
+                            children: [
+                              SizedBox(
+                                height: 15.h,
+                              ),
+
+                              customCachedImageNetwork(
+                                  imgUrl:
+                                      '${HttpUrls.newsImageBaseUrl}${teamData.teamsData!.founders[index].image}',
+                                  height: 100.h,
+                                  width: 160.w,
+                                  boxFit: BoxFit.contain,
+                                  borderRadius: 0),
+                              // Container(
+                              //   height: 100.h,
+                              //   width: 100.w,
+                              //   decoration: const BoxDecoration(
+                              //       image: DecorationImage(
+                              //           image: AssetImage('assets/bejoy.jpg'))),
+                              // ),
+                              Text(teamData.teamsData!.founders[index].name,
+                                  style: TextStyle(
+                                      color: ColorResources.colorBlack,
+                                      fontSize: 16.sp,
+                                      fontWeight: FontWeight.w500)),
+                              Text('Founder',
+                                  style: TextStyle(
+                                      color: ColorResources.colorBlack,
+                                      fontSize: 14.sp,
+                                      fontWeight: FontWeight.w400)),
+                              Text(
+                                '2000-2002',
+                                style: TextStyle(
+                                    color: ColorResources.colorBlack,
+                                    fontSize: 14.sp,
+                                    fontWeight: FontWeight.w500),
+                              ),
+                              SizedBox(
+                                height: 15.h,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    )
+
+                  // GridView.builder(
+                  //     padding: EdgeInsets.symmetric(horizontal: 20.w),
+                  //     physics: const NeverScrollableScrollPhysics(),
+                  //     shrinkWrap: true,
+                  //     itemCount: teamData.teamsData!.founders.length,
+                  //     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  //         crossAxisCount: 2,
+                  //         childAspectRatio: 8.w / 9.h,
+                  //         mainAxisSpacing: 15.w,
+                  //         crossAxisSpacing: 15.w),
+                  //     itemBuilder: (context, index) {
+                  //       return Container(
+                  //         decoration: BoxDecoration(
+                  //             color: ColorResources.colorWhite,
+                  //             boxShadow: [
+                  //               BoxShadow(
+                  //                 color: ColorResources.color670C38
+                  //                     .withOpacity(0.4),
+                  //                 spreadRadius: 2,
+                  //                 blurRadius: 3,
+                  //                 offset: const Offset(0, 0),
+                  //               ),
+                  //             ],
+                  //             borderRadius: BorderRadius.circular(20.r)),
+                  //         child: Column(
+                  //           children: [
+                  //             SizedBox(
+                  //               height: 15.h,
+                  //             ),
+
+                  //             customCachedImageNetwork(
+                  //                 imgUrl:
+                  //                     '${HttpUrls.newsImageBaseUrl}${teamData.teamsData!.founders[index].image}',
+                  //                 height: 100.h,
+                  //                 width: 100.h,
+                  //                 boxFit: BoxFit.contain,
+                  //                 borderRadius: 0),
+                  //             // Container(
+                  //             //   height: 100.h,
+                  //             //   width: 100.w,
+                  //             //   decoration: const BoxDecoration(
+                  //             //       image: DecorationImage(
+                  //             //           image: AssetImage('assets/bejoy.jpg'))),
+                  //             // ),
+                  //             Text(teamData.teamsData!.founders[index].name,
+                  //                 style: TextStyle(
+                  //                     color: ColorResources.colorBlack,
+                  //                     fontSize: 16.sp,
+                  //                     fontWeight: FontWeight.w500)),
+                  //             Text('Founder',
+                  //                 style: TextStyle(
+                  //                     color: ColorResources.colorBlack,
+                  //                     fontSize: 14.sp,
+                  //                     fontWeight: FontWeight.w400)),
+                  //             Text(
+                  //               '2000-2002',
+                  //               style: TextStyle(
+                  //                   color: ColorResources.colorBlack,
+                  //                   fontSize: 14.sp,
+                  //                   fontWeight: FontWeight.w500),
+                  //             )
+                  //           ],
+                  //         ),
+                  //       );
+                  //     },
+                  //   )
+                  : Container();
+            }),
             SizedBox(
               height: 20.h,
             )

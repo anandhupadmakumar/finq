@@ -1,13 +1,14 @@
 import 'package:finq/controller/home/home_controller.dart';
 import 'package:finq/core/colors/color_resources.dart';
 import 'package:finq/http/service/http_urls.dart';
-import 'package:finq/view/home/widgets/home_grid_container.dart';
+import 'package:finq/view/login/widgets/custom_login_button.dart';
+import 'package:finq/view/login/widgets/custom_textfield.dart';
+import 'package:finq/view/news/new_screen.dart';
+import 'package:finq/view/quick_links/quick_link_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../core/constants/home_data.dart';
 import 'widgets/home_section_one.dart';
 import 'widgets/home_section_three.dart';
 import 'widgets/home_section_two.dart';
@@ -25,8 +26,8 @@ class _HomeScreenState extends State<HomeScreen> {
   final List<String> drawerTitles = [
     "Home",
     "Profile",
-    "Settings",
-    "Notifications",
+    "Quick Links",
+    "Reset Password",
     "Help & Support",
     "About",
     "Logout",
@@ -49,218 +50,318 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
   }
 
+  String? validatePassword(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'Please enter your password';
+    }
+    if (!RegExp(r'^[A-Z]').hasMatch(value)) {
+      return 'First letter must be capitalized';
+    }
+    if (!RegExp(r'[!@#$%^&*(),.?":{}|<>]').hasMatch(value)) {
+      return 'Must contain at least one special character';
+    }
+    if (!RegExp(r'[0-9]').hasMatch(value)) {
+      return 'Must contain at least one number';
+    }
+    return null;
+  }
+
+  String? validateConfirmPassword(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'Please confirm your password';
+    }
+    if (value != homeController.newPasswordController.text) {
+      return 'Passwords do not match';
+    }
+    return null;
+  }
+
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        drawerEnableOpenDragGesture: false,
-        backgroundColor: Colors.white,
-        drawer: Drawer(
-          child: ListView(
-            padding: EdgeInsets.zero,
-            children: [
-              DrawerHeader(
-                padding: EdgeInsets.zero,
-                decoration: const BoxDecoration(
-                  image: DecorationImage(
-                    fit: BoxFit.cover,
-                    image: AssetImage('assets/pageheader.jpg'),
-                  ),
-                ),
-                child: Container(
-                  color: Colors.black.withOpacity(0.3),
-                  child: const Center(
-                    child: Text(
-                      "FINQ",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 32,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
+    return Scaffold(
+      drawerEnableOpenDragGesture: false,
+      backgroundColor: Colors.white,
+      drawer: Drawer(
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            Container(
+              height: 200.h,
+              padding: EdgeInsets.zero,
+              decoration: const BoxDecoration(
+                image: DecorationImage(
+                  fit: BoxFit.cover,
+                  image: AssetImage('assets/pageheader.jpg'),
                 ),
               ),
-              ...drawerTitles.map((title) {
-                return ListTile(
-                  title: Text(title),
-                  onTap: () {
-                    Navigator.pop(context);
-                    if (title == "Logout") {
-                      _showLogoutDialog(context);
-                    } else {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text("Tapped on $title")),
-                      );
-                    }
-                  },
-                );
-              }).toList(),
-            ],
-          ),
-        ),
-        body: CustomScrollView(
-          controller: homeController.homeScrollController,
-          slivers: [
-            Obx(
-              () => SliverAppBar(
-                title: homeController.isCollapsed.value
-                    ? Text(
-                        'Home',
-                        style: TextStyle(
-                            color: ColorResources.colorWhite,
-                            fontSize: 20.sp,
-                            fontWeight: FontWeight.w500),
-                      )
-                    : Container(),
-                centerTitle: true,
-                collapsedHeight: 80.h,
-                backgroundColor: ColorResources.color670C38,
-                leading: homeController.isCollapsed.value
-                    ? Builder(
-                        builder: (context) {
-                          return IconButton(
-                            onPressed: () {
-                              Scaffold.of(context).openDrawer();
-                            },
-                            icon: Icon(
-                              Icons.menu,
-                              size: 30.sp,
-                              color: ColorResources.colorWhite,
-                            ),
-                          );
-                        },
-                      )
-                    : Container(),
-                automaticallyImplyLeading: false,
-                expandedHeight: 180.0.h,
-                floating: false,
-                pinned: true,
-                flexibleSpace: FlexibleSpaceBar(
-                    background: Container(
-                  decoration: const BoxDecoration(
-                      image: DecorationImage(
-                          fit: BoxFit.cover,
-                          image: AssetImage('assets/pageheader.jpg'))),
-                  child: Container(
-                    color: ColorResources.colorBlack.withOpacity(0.5),
-                    child: Center(
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 20.w),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Builder(
-                              builder: (context) {
-                                return IconButton(
-                                  onPressed: () {
-                                    Scaffold.of(context).openDrawer();
-                                  },
-                                  icon: Icon(
-                                    Icons.menu,
-                                    size: 30.sp,
-                                    color: Colors.white,
-                                  ),
-                                );
-                              },
-                            ),
-                            GetBuilder<HomeController>(builder: (homeData) {
-                              return Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  homeData.dashboardData != null
-                                      ? Container(
-                                          height: 60.h,
-                                          width: 60.w,
-                                          decoration: BoxDecoration(
-                                            image: DecorationImage(
-                                                fit: BoxFit.cover,
-                                                image: NetworkImage(
-                                                    '${HttpUrls.imageBaseUrl}/${homeData.dashboardData!.users.photo}')),
-                                            color: Colors.white,
-                                            shape: BoxShape.circle,
-                                          ),
-                                        )
-                                      : Container(),
-                                  Text(
-                                    homeData.userName,
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 16.sp,
-                                    ),
-                                  ),
-                                ],
-                              );
-                            }),
-                          ],
-                        ),
-                      ),
+              child: Container(
+                color: Colors.black.withOpacity(0.5),
+                child: Center(
+                  child: Text(
+                    "FINQ",
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 32.sp,
+                      fontWeight: FontWeight.bold,
                     ),
                   ),
-                )),
+                ),
               ),
             ),
-            SliverList(
-              delegate: SliverChildListDelegate([
-                const SizedBox(height: 20),
-                const SectionOne(),
-                const SizedBox(height: 20),
-                SectionTwo(
-                  onTap: () {},
-                  title: 'News',
-                ),
-                const SizedBox(height: 15),
-                const HomeSectionThree(),
-                const SizedBox(height: 20),
-                SectionTwo(
-                  onTap: () {},
-                  title: 'Gallery',
-                ),
-                const SizedBox(height: 15),
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: GetBuilder<HomeController>(builder: (homeDataGallery) {
-                    return homeDataGallery.dashboardData != null
-                        ? Padding(
-                            padding: EdgeInsets.only(right: 10.w),
-                            child: Row(
-                              children: List.generate(
-                                homeDataGallery.dashboardData!.galleries.length,
-                                (index) => Container(
-                                  margin: EdgeInsets.only(left: 15.w),
-                                  child: customCachedImageNetwork(
-                                    imgUrl:
-                                        '${HttpUrls.newsImageBaseUrl}${homeDataGallery.dashboardData!.galleries[index].image}',
-                                    height: 300.w,
-                                    width: 300.w,
-                                    borderRadius: 15.w,
+            ...drawerTitles.map((title) {
+              return ListTile(
+                title: Text(title),
+                onTap: () {
+                  Navigator.pop(context);
+
+                  switch (title) {
+                    case 'Home':
+                      Get.back();
+
+                      break;
+
+                    case 'Quick Links':
+                      Get.to(() => const QuickLinkScreen());
+
+                      break;
+                    case 'Reset Password':
+                      showDialog(
+                          useSafeArea: false,
+                          context: context,
+                          builder: (context) {
+                            return Dialog(
+                              child: Container(
+                                padding: EdgeInsets.symmetric(horizontal: 15.w),
+                                width: Get.width,
+                                height: 400.h,
+                                child: Form(
+                                  key: homeController.resetFormKey,
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      customTextField(
+                                          focusNode: homeController
+                                              .oldPasswordFocusNode,
+                                          prefixIcon: Icons.lock,
+                                          hintText: 'Old Password',
+                                          controller: homeController
+                                              .oldPasswordController,
+                                          validator: (value) =>
+                                              validatePassword(value),
+                                          onChanged: null),
+                                      SizedBox(
+                                        height: 20.h,
+                                      ),
+                                      customTextField(
+                                          focusNode: homeController
+                                              .newPasswordFocusNode,
+                                          prefixIcon: Icons.lock,
+                                          hintText: 'New Password',
+                                          controller: homeController
+                                              .newPasswordController,
+                                          validator: (value) =>
+                                              validatePassword(value),
+                                          onChanged: null),
+                                      SizedBox(
+                                        height: 20.h,
+                                      ),
+                                      customTextField(
+                                          focusNode: homeController
+                                              .confirmPasswordFocusNode,
+                                          prefixIcon: Icons.lock,
+                                          hintText: 'Confirm Password',
+                                          controller: homeController
+                                              .confirmPasswordController,
+                                          validator: (value) =>
+                                              validateConfirmPassword(value),
+                                          onChanged: null),
+                                      SizedBox(
+                                        height: 20.h,
+                                      ),
+                                      CustomLoginButton(
+                                          onTap: () {
+                                            homeController
+                                                .resetPassword(context);
+                                          },
+                                          buttonText: 'Continue')
+                                    ],
                                   ),
                                 ),
-                                // Container(
-                                //   margin: EdgeInsets.only(left: 15.w),
-                                //   height: 300.w,
-                                //   width: 300.w,
-                                //   decoration: BoxDecoration(
-                                //       borderRadius: BorderRadius.circular(15.w),
-                                //       image: DecorationImage(
-                                //           fit: BoxFit.cover,
-                                //           image: NetworkImage(
-                                //               '${HttpUrls.newsImageBaseUrl}${homeDataGallery.dashboardData!.galleries[index].image}'))),
-                                // ),
                               ),
-                            ),
-                          )
-                        : Container();
-                  }),
-                ),
-                SizedBox(
-                  height: 20.h,
-                ),
-              ]),
-            ),
+                            );
+                          });
+                      break;
+
+                    default:
+                      Get.back();
+                      break;
+                  }
+
+                  if (title == "Logout") {
+                    _showLogoutDialog(context);
+                  } else {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text("Tapped on $title")),
+                    );
+                  }
+                },
+              );
+            }).toList(),
           ],
         ),
+      ),
+      body: CustomScrollView(
+        controller: homeController.homeScrollController,
+        slivers: [
+          Obx(
+            () => SliverAppBar(
+              title: homeController.isCollapsed.value
+                  ? Text(
+                      'Home',
+                      style: TextStyle(
+                          color: ColorResources.colorWhite,
+                          fontSize: 20.sp,
+                          fontWeight: FontWeight.w500),
+                    )
+                  : Container(),
+              centerTitle: true,
+              collapsedHeight: 80.h,
+              backgroundColor: ColorResources.color670C38,
+              leading: homeController.isCollapsed.value
+                  ? Builder(
+                      builder: (context) {
+                        return IconButton(
+                          onPressed: () {
+                            Scaffold.of(context).openDrawer();
+                          },
+                          icon: Icon(
+                            Icons.menu,
+                            size: 30.sp,
+                            color: ColorResources.colorWhite,
+                          ),
+                        );
+                      },
+                    )
+                  : Container(),
+              automaticallyImplyLeading: false,
+              expandedHeight: 180.h,
+              floating: false,
+              pinned: true,
+              flexibleSpace: FlexibleSpaceBar(
+                  background: Container(
+                decoration: const BoxDecoration(
+                    image: DecorationImage(
+                        fit: BoxFit.cover,
+                        image: AssetImage('assets/pageheader.jpg'))),
+                child: Container(
+                  color: ColorResources.colorBlack.withOpacity(0.5),
+                  child: Center(
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 20.w),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Builder(
+                            builder: (context) {
+                              return IconButton(
+                                onPressed: () {
+                                  Scaffold.of(context).openDrawer();
+                                },
+                                icon: Icon(
+                                  Icons.menu,
+                                  size: 30.sp,
+                                  color: Colors.white,
+                                ),
+                              );
+                            },
+                          ),
+                          GetBuilder<HomeController>(builder: (homeData) {
+                            return Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                homeData.dashboardData != null
+                                    ? Container(
+                                        height: 60.h,
+                                        width: 60.w,
+                                        decoration: BoxDecoration(
+                                          image: DecorationImage(
+                                              fit: BoxFit.cover,
+                                              image: NetworkImage(
+                                                  '${HttpUrls.imageBaseUrl}/${homeData.dashboardData!.users.photo}')),
+                                          color: Colors.white,
+                                          shape: BoxShape.circle,
+                                        ),
+                                      )
+                                    : Container(),
+                                Text(
+                                  homeData.userName,
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 16.sp,
+                                  ),
+                                ),
+                              ],
+                            );
+                          }),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              )),
+            ),
+          ),
+          SliverList(
+            delegate: SliverChildListDelegate([
+              const SizedBox(height: 20),
+              const SectionOne(),
+              const SizedBox(height: 20),
+              SectionTwo(
+                onTap: () {
+                  Get.to(() => const NewsScreen());
+                },
+                title: 'News',
+              ),
+              const SizedBox(height: 15),
+              HomeSectionThree(),
+              const SizedBox(height: 20),
+              SectionTwo(
+                onTap: () {},
+                title: 'Gallery',
+              ),
+              const SizedBox(height: 15),
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: GetBuilder<HomeController>(builder: (homeDataGallery) {
+                  return homeDataGallery.dashboardData != null
+                      ? Padding(
+                          padding: EdgeInsets.only(right: 10.w),
+                          child: Row(
+                            children: List.generate(
+                              homeDataGallery.dashboardData!.galleries.length,
+                              (index) => Container(
+                                margin: EdgeInsets.only(left: 15.w),
+                                child: customCachedImageNetwork(
+                                  imgUrl:
+                                      '${HttpUrls.newsImageBaseUrl}${homeDataGallery.dashboardData!.galleries[index].image}',
+                                  height: 300.w,
+                                  width: 300.w,
+                                  borderRadius: 15.w,
+                                ),
+                              ),
+                            ),
+                          ),
+                        )
+                      : Container();
+                }),
+              ),
+              SizedBox(
+                height: 20.h,
+              ),
+            ]),
+          ),
+        ],
       ),
     );
   }
@@ -283,14 +384,9 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               TextButton(
                 onPressed: () async {
-                  SharedPreferences preferences =
-                      await SharedPreferences.getInstance();
-                  preferences.clear();
-                  Navigator.of(context).pop(); // Close dialog
+                  homeController.logout(context);
 
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text("Logged out")),
-                  );
+                  Navigator.of(context).pop(); // Close dialog
                 },
                 child: const Text("Logout"),
               ),

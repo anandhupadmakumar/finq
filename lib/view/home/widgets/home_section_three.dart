@@ -11,12 +11,12 @@ import 'package:shimmer/shimmer.dart';
 import '../../../core/colors/color_resources.dart';
 
 class HomeSectionThree extends StatelessWidget {
-  const HomeSectionThree({super.key});
-
+  HomeSectionThree({super.key});
+  final HomeController homeController = Get.find();
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 520.h,
+      // height: 520.h,
       child: Center(
         child: SingleChildScrollView(
           scrollDirection: Axis.horizontal,
@@ -27,6 +27,7 @@ class HomeSectionThree extends StatelessWidget {
                 return Container();
               } else {
                 return Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: List.generate(
                     homeData.dashboardData!.news.length,
                     (index) => Container(
@@ -109,6 +110,11 @@ class HomeSectionThree extends StatelessWidget {
                               children: [
                                 Text(
                                   homeData.dashboardData!.news[index].title,
+                                  overflow:
+                                      homeController.maxLineValues[index] !=
+                                              null
+                                          ? TextOverflow.ellipsis
+                                          : null,
                                   style: TextStyle(
                                       color: ColorResources.color670C38,
                                       fontSize: 16.sp,
@@ -119,8 +125,7 @@ class HomeSectionThree extends StatelessWidget {
                                 ),
                                 Text(
                                   homeData.dashboardData!.news[index].contant,
-                                  maxLines: 4,
-                                  overflow: TextOverflow.ellipsis,
+                                  maxLines: homeController.maxLineValues[index],
                                   style: TextStyle(
                                       color: ColorResources.colorBlack,
                                       fontSize: 14.sp,
@@ -129,12 +134,32 @@ class HomeSectionThree extends StatelessWidget {
                                 SizedBox(
                                   height: 30.h,
                                 ),
-                                Text(
-                                  'Read More >>',
-                                  style: TextStyle(
-                                      color: ColorResources.colorBlue,
-                                      fontSize: 14.sp),
-                                )
+                                InkWell(
+                                  onTap: () {
+                                    if (homeController.maxLineValues[index] !=
+                                            null &&
+                                        homeController.maxLineValues[index] ==
+                                            4) {
+                                      homeController.maxLineValues[index] =
+                                          null;
+                                      homeController.update();
+                                    } else {
+                                      homeController.maxLineValues[index] = 4;
+                                      homeController.update();
+                                    }
+                                  },
+                                  child: Text(
+                                    homeController.maxLineValues[index] != null
+                                        ? 'Read More >>'
+                                        : 'Read Less >>',
+                                    style: TextStyle(
+                                        color: ColorResources.colorBlue,
+                                        fontSize: 14.sp),
+                                  ),
+                                ),
+                                SizedBox(
+                                  height: 15.h,
+                                ),
                               ],
                             ),
                           )
@@ -159,12 +184,14 @@ class customCachedImageNetwork extends StatelessWidget {
     required this.height,
     required this.width,
     required this.borderRadius,
+    this.boxFit = BoxFit.cover,
   });
 
   final String imgUrl;
   final double height;
   final double width;
   final double borderRadius;
+  final BoxFit boxFit;
 
   @override
   Widget build(BuildContext context) {
@@ -175,10 +202,11 @@ class customCachedImageNetwork extends StatelessWidget {
         width: width,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(borderRadius), topRight: Radius.circular(borderRadius)),
+              topLeft: Radius.circular(borderRadius),
+              topRight: Radius.circular(borderRadius)),
           image: DecorationImage(
             image: imageProvider,
-            fit: BoxFit.cover,
+            fit: boxFit,
           ),
         ),
       ),
