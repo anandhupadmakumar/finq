@@ -45,6 +45,11 @@ class _QuickLinkScreenState extends State<QuickLinkScreen> {
                           children: List.generate(
                               linkData.quickLinkData!.link.length,
                               (index) => ExpansionTileItem(
+                                    isHasBottomBorder: true,
+                                    isHasLeftBorder: true,
+                                    isHasRightBorder: true,
+                                    isHasTopBorder: true,
+                                    borderRadius: BorderRadius.circular(15.r),
                                     iconColor: ColorResources.colorWhite,
                                     textColor: ColorResources.colorWhite,
                                     collapsedTextColor:
@@ -53,7 +58,8 @@ class _QuickLinkScreenState extends State<QuickLinkScreen> {
                                         ColorResources.colorWhite,
                                     collapsedBackgroundColor:
                                         ColorResources.color717789,
-                                    backgroundColor: ColorResources.color670C38,
+                                    backgroundColor: ColorResources.color670C38
+                                        ,
                                     title: Text(
                                       linkData.quickLinkData!.link[index].title,
                                     ),

@@ -86,7 +86,7 @@ class _HomeScreenState extends State<HomeScreen> {
           padding: EdgeInsets.zero,
           children: [
             Container(
-              height: 200.h,
+              height: 207.h,
               padding: EdgeInsets.zero,
               decoration: const BoxDecoration(
                 image: DecorationImage(
