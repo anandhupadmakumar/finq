@@ -50,15 +50,16 @@ class _QuickLinkScreenState extends State<QuickLinkScreen> {
                                     isHasRightBorder: true,
                                     isHasTopBorder: true,
                                     borderRadius: BorderRadius.circular(15.r),
-                                    iconColor: ColorResources.colorWhite,
-                                    textColor: ColorResources.colorWhite,
+                                    iconColor: ColorResources.colorBlack,
+                                    textColor: ColorResources.colorBlack,
+                                    expendedBorderColor: ColorResources.color670C38,
                                     collapsedTextColor:
-                                        ColorResources.colorWhite,
+                                        ColorResources.colorBlack,
                                     collapsedIconColor:
-                                        ColorResources.colorWhite,
+                                        ColorResources.color670C38,
                                     collapsedBackgroundColor:
-                                        ColorResources.color717789,
-                                    backgroundColor: ColorResources.color670C38
+                                        ColorResources.colornew,
+                                    backgroundColor: ColorResources.colornew
                                         ,
                                     title: Text(
                                       linkData.quickLinkData!.link[index].title,
@@ -74,7 +75,7 @@ class _QuickLinkScreenState extends State<QuickLinkScreen> {
                                                 style: TextStyle(
                                                     fontSize: 14.sp,
                                                     color: ColorResources
-                                                        .colorWhite),
+                                                        .colorBlack),
                                               ),
                                               TextButton(
                                                 onPressed: () async {

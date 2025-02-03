@@ -67,7 +67,7 @@ class HomeController extends GetxController {
       // print(response.data);
 
       if (response.statusCode == 200) {
-        // print('dashboard data ${response.data}');
+        // print('dashboard data ${ jsonEncode(response.data) }');
 
         dashboardData = DashBoardModal.fromJson(response.data);
         if (dashboardData != null) {
@@ -75,7 +75,7 @@ class HomeController extends GetxController {
               List.generate(dashboardData!.news.length, (index) => 4);
         }
 
-        print('dashboard modal data ${dashboardData!.galleries}');
+        print('dashboard modal data ${dashboardData!.news[0].contant}');
         userName = preferences.getString('finq_user_name') ?? '';
         // cancelLoader();
       }

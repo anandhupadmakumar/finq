@@ -4,11 +4,17 @@ import 'package:finq/http/service/http_urls.dart';
 import 'package:finq/http/service/loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import 'package:get/get.dart';
 import 'package:loading_animation_widget/loading_animation_widget.dart';
 import 'package:shimmer/shimmer.dart';
 
 import '../../../core/colors/color_resources.dart';
+
+
+  final htmlContent= """
+      <p><img alt="" srcset="https://finq.info/wp-content/uploads/2021/11/MEDCamp-Morning-Shift-112024.jpg 1176w, https://finq.info/wp-content/uploads/2021/11/MEDCamp-Morning-Shift-112024-300x125.jpg 300w, https://finq.info/wp-content/uploads/2021/11/MEDCamp-Morning-Shift-112024-1024x426.jpg 1024w, https://finq.info/wp-content/uploads/2021/11/MEDCamp-Morning-Shift-112024-768x319.jpg 768w" sizes="100vw" width="1176"></p><p><img alt="" srcset="https://finq.info/wp-content/uploads/2021/11/MEDCamp-Evening-Shift-112024.jpg 1176w, https://finq.info/wp-content/uploads/2021/11/MEDCamp-Evening-Shift-112024-300x125.jpg 300w, https://finq.info/wp-content/uploads/2021/11/MEDCamp-Evening-Shift-112024-1024x426.jpg 1024w, https://finq.info/wp-content/uploads/2021/11/MEDCamp-Evening-Shift-112024-768x319.jpg 768w" sizes="100vw" width="1176"></p>
+      """;
 
 class HomeSectionThree extends StatelessWidget {
   HomeSectionThree({super.key});
@@ -123,14 +129,46 @@ class HomeSectionThree extends StatelessWidget {
                                 SizedBox(
                                   height: 15.h,
                                 ),
-                                Text(
-                                  homeData.dashboardData!.news[index].contant,
-                                  maxLines: homeController.maxLineValues[index],
-                                  style: TextStyle(
-                                      color: ColorResources.colorBlack,
-                                      fontSize: 14.sp,
-                                      fontWeight: FontWeight.w400),
-                                ),
+
+                                HtmlWidget(
+          homeData.dashboardData!.news[index].contant,
+           
+            customStylesBuilder: (element) {
+              if (element.localName == 'p') {
+                return {'font-size': '14px', 'color': 'black', 'font-weight': '400'};
+              }
+              if (element.localName == 'img') {
+                return {'width': '100%', 'height': 'auto'};
+              }
+              return null;
+            },
+            customWidgetBuilder: (element) {
+              print('element name ${element.localName}');
+              if (element.localName == 'img') {
+                print('element check ${element.attributes}');
+                return Image.network(element.attributes['srcset']!.split(',').map((s) => s.trim()).toList()[0]);
+              }
+              return null;
+            },
+            onTapImage: (metadata) {
+              print('Tapped on image: ${metadata.sources.first.url}');
+            },
+            onTapUrl: (url) async {
+              print('Tapped on link: $url');
+              return true;
+            },
+            textStyle: TextStyle(color: Colors.black),
+          ),
+                                // HtmlWidget(
+                                //   homeData.dashboardData!.news[index].contant,
+                                //   // maxLines: homeController.maxLineValues[index],
+                                //   textStyle: TextStyle(
+                                //       color: ColorResources.colorBlack,
+                                //       fontSize: 14.sp,
+                                //       fontWeight: FontWeight.w400),
+
+                                  
+                                // ),
                                 SizedBox(
                                   height: 30.h,
                                 ),
