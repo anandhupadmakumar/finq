@@ -10,17 +10,18 @@ PreferredSize customAppBar({required String title}) {
       preferredSize: Size(130.w, 130.h),
       child: Container(
         color: ColorResources.color670C38,
-        height: 90,
+        height: 120.h,
         alignment: Alignment.bottomCenter,
         child: AppBar(
           centerTitle: true,
           backgroundColor: ColorResources.color670C38,
           leading: IconButton(
+            padding: EdgeInsets.zero,
               onPressed: () {
                 Get.back();
               },
               icon: Container(
-                height: 40.w,
+                height: 40.h,
                 width: 40.w,
                 decoration: BoxDecoration(
                     border: Border.all(color: ColorResources.colorWhite),
