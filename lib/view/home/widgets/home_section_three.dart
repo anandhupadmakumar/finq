@@ -130,35 +130,46 @@ class HomeSectionThree extends StatelessWidget {
                                   height: 15.h,
                                 ),
 
-                                HtmlWidget(
-          homeData.dashboardData!.news[index].contant,
-           
-            customStylesBuilder: (element) {
-              if (element.localName == 'p') {
-                return {'font-size': '14px', 'color': 'black', 'font-weight': '400'};
-              }
-              if (element.localName == 'img') {
-                return {'width': '100%', 'height': 'auto'};
-              }
-              return null;
-            },
-            customWidgetBuilder: (element) {
-              print('element name ${element.localName}');
-              if (element.localName == 'img') {
-                print('element check ${element.attributes}');
-                return Image.network(element.attributes['srcset']!.split(',').map((s) => s.trim()).toList()[0]);
-              }
-              return null;
-            },
-            onTapImage: (metadata) {
-              print('Tapped on image: ${metadata.sources.first.url}');
-            },
-            onTapUrl: (url) async {
-              print('Tapped on link: $url');
-              return true;
-            },
-            textStyle: TextStyle(color: Colors.black),
-          ),
+                                 SizedBox(
+                                    height:homeController.maxLineValues[index] != null? 200:null,
+                                    child: SingleChildScrollView(
+                                      physics: NeverScrollableScrollPhysics(),
+                                      child: HtmlWidget(
+                                                homeData.dashboardData!.news[index].contant,
+                                                 
+                                                  customStylesBuilder: (element) {
+                                                    if (element.localName == 'p') {
+                                                      return {'font-size': '14px', 'color': 'black', 'font-weight': '400'};
+                                                    }
+                                                    if (element.localName == 'img') {
+                                                      return {'width': '100%', 'height': 'auto'};
+                                                    }
+                                                    return null;
+                                                  },
+                                                  customWidgetBuilder: (element) {
+                                                    print('element name ${element.localName}');
+                                                    if (element.localName == 'img') {
+                                                      print('element check ${element.attributes}');
+                                                      return Image.network(element.attributes['srcset']!.split(',').map((s) => s.trim()).toList()[0].replaceAll('1176w', ''));
+                                                    }
+                                                    return null;
+                                                  },
+                                                  onTapImage: (metadata) {
+                                                    print('Tapped on image: ${metadata.sources.first.url}');
+                                                  },
+                                                  onTapUrl: (url) async {
+                                                    print('Tapped on link: $url');
+                                                    return true;
+                                                  },
+                                                  textStyle: TextStyle(
+                                            color: ColorResources.colorBlack,
+                                            fontSize: 14.sp,
+                                            overflow: TextOverflow.ellipsis,
+                                            fontWeight: FontWeight.w400),
+                                                ),
+                                    ),
+                                  ),
+                                
                                 // HtmlWidget(
                                 //   homeData.dashboardData!.news[index].contant,
                                 //   // maxLines: homeController.maxLineValues[index],

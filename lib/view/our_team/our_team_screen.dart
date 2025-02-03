@@ -28,7 +28,7 @@ class _OurTeamScreenState extends State<OurTeamScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: ColorResources.colorWhite,
-      appBar: customAppBar(title: 'Meet Our'),
+      appBar: CustomAppbar.customAppBar(title: 'Meet Our'),
       body: SingleChildScrollView(
         child: Column(
           children: [

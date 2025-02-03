@@ -31,7 +31,7 @@ class _NewsScreenState extends State<NewsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: ColorResources.colorWhite,
-      appBar: customAppBar(title: 'News'),
+      appBar: CustomAppbar.customAppBar(title: 'News'),
       body: SingleChildScrollView(
         child: GetBuilder<NewsController>(builder: (eventData) {
           return eventData.newsData != null

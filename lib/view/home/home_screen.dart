@@ -82,132 +82,135 @@ class _HomeScreenState extends State<HomeScreen> {
       drawerEnableOpenDragGesture: false,
       backgroundColor: Colors.white,
       drawer: Drawer(
-        child: ListView(
-          padding: EdgeInsets.zero,
-          children: [
-            Container(
-              height: 207.h,
-              padding: EdgeInsets.zero,
-              decoration: const BoxDecoration(
-                image: DecorationImage(
-                  fit: BoxFit.cover,
-                  image: AssetImage('assets/pageheader.jpg'),
+        width: 200.w,
+        child: SingleChildScrollView(
+          child: Column(
+            
+            children: [
+              Container(
+                height: 207.h,
+                padding: EdgeInsets.zero,
+                decoration: const BoxDecoration(
+                  image: DecorationImage(
+                    fit: BoxFit.cover,
+                    image: AssetImage('assets/pageheader.jpg'),
+                  ),
                 ),
-              ),
-              child: Container(
-                color: Colors.black.withOpacity(0.5),
-                child: Center(
-                  child: Text(
-                    "FINQ",
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 32.sp,
-                      fontWeight: FontWeight.bold,
+                child: Container(
+                  color: Colors.black.withOpacity(0.5),
+                  child: Center(
+                    child: Text(
+                      "FINQ",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 32.sp,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
-            ...drawerTitles.map((title) {
-              return ListTile(
-                title: Text(title),
-                onTap: () {
-                  Navigator.pop(context);
-
-                  switch (title) {
-                    case 'Home':
-                      Get.back();
-
-                      break;
-
-                    case 'Quick Links':
-                      Get.to(() => const QuickLinkScreen());
-
-                      break;
-                    case 'Reset Password':
-                      showDialog(
-                          useSafeArea: false,
-                          context: context,
-                          builder: (context) {
-                            return Dialog(
-                              child: Container(
-                                padding: EdgeInsets.symmetric(horizontal: 15.w),
-                                width: Get.width,
-                                height: 400.h,
-                                child: Form(
-                                  key: homeController.resetFormKey,
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      customTextField(
-                                          focusNode: homeController
-                                              .oldPasswordFocusNode,
-                                          prefixIcon: Icons.lock,
-                                          hintText: 'Old Password',
-                                          controller: homeController
-                                              .oldPasswordController,
-                                          validator: (value) =>
-                                              validatePassword(value),
-                                          onChanged: null),
-                                      SizedBox(
-                                        height: 20.h,
-                                      ),
-                                      customTextField(
-                                          focusNode: homeController
-                                              .newPasswordFocusNode,
-                                          prefixIcon: Icons.lock,
-                                          hintText: 'New Password',
-                                          controller: homeController
-                                              .newPasswordController,
-                                          validator: (value) =>
-                                              validatePassword(value),
-                                          onChanged: null),
-                                      SizedBox(
-                                        height: 20.h,
-                                      ),
-                                      customTextField(
-                                          focusNode: homeController
-                                              .confirmPasswordFocusNode,
-                                          prefixIcon: Icons.lock,
-                                          hintText: 'Confirm Password',
-                                          controller: homeController
-                                              .confirmPasswordController,
-                                          validator: (value) =>
-                                              validateConfirmPassword(value),
-                                          onChanged: null),
-                                      SizedBox(
-                                        height: 20.h,
-                                      ),
-                                      CustomLoginButton(
-                                          onTap: () {
-                                            homeController
-                                                .resetPassword(context);
-                                          },
-                                          buttonText: 'Continue')
-                                    ],
+              ...drawerTitles.map((title) {
+                return ListTile(
+                  title: Text(title),
+                  onTap: () {
+                    Navigator.pop(context);
+          
+                    switch (title) {
+                      case 'Home':
+                        Get.back();
+          
+                        break;
+          
+                      case 'Quick Links':
+                        Get.to(() => const QuickLinkScreen());
+          
+                        break;
+                      case 'Reset Password':
+                        showDialog(
+                            useSafeArea: false,
+                            context: context,
+                            builder: (context) {
+                              return Dialog(
+                                child: Container(
+                                  padding: EdgeInsets.symmetric(horizontal: 15.w),
+                                  width: Get.width,
+                                  height: 400.h,
+                                  child: Form(
+                                    key: homeController.resetFormKey,
+                                    child: Column(
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: [
+                                        customTextField(
+                                            focusNode: homeController
+                                                .oldPasswordFocusNode,
+                                            prefixIcon: Icons.lock,
+                                            hintText: 'Old Password',
+                                            controller: homeController
+                                                .oldPasswordController,
+                                            validator: (value) =>
+                                                validatePassword(value),
+                                            onChanged: null),
+                                        SizedBox(
+                                          height: 20.h,
+                                        ),
+                                        customTextField(
+                                            focusNode: homeController
+                                                .newPasswordFocusNode,
+                                            prefixIcon: Icons.lock,
+                                            hintText: 'New Password',
+                                            controller: homeController
+                                                .newPasswordController,
+                                            validator: (value) =>
+                                                validatePassword(value),
+                                            onChanged: null),
+                                        SizedBox(
+                                          height: 20.h,
+                                        ),
+                                        customTextField(
+                                            focusNode: homeController
+                                                .confirmPasswordFocusNode,
+                                            prefixIcon: Icons.lock,
+                                            hintText: 'Confirm Password',
+                                            controller: homeController
+                                                .confirmPasswordController,
+                                            validator: (value) =>
+                                                validateConfirmPassword(value),
+                                            onChanged: null),
+                                        SizedBox(
+                                          height: 20.h,
+                                        ),
+                                        CustomLoginButton(
+                                            onTap: () {
+                                              homeController
+                                                  .resetPassword(context);
+                                            },
+                                            buttonText: 'Continue')
+                                      ],
+                                    ),
                                   ),
                                 ),
-                              ),
-                            );
-                          });
-                      break;
-
-                    default:
-                      Get.back();
-                      break;
-                  }
-
-                  if (title == "Logout") {
-                    _showLogoutDialog(context);
-                  } else {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text("Tapped on $title")),
-                    );
-                  }
-                },
-              );
-            }).toList(),
-          ],
+                              );
+                            });
+                        break;
+          
+                      default:
+                        Get.back();
+                        break;
+                    }
+          
+                    if (title == "Logout") {
+                      _showLogoutDialog(context);
+                    } else {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text("Tapped on $title")),
+                      );
+                    }
+                  },
+                );
+              }).toList(),
+            ],
+          ),
         ),
       ),
       body: CustomScrollView(

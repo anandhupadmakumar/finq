@@ -11,7 +11,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../http/service/http_request.dart';
 import '../../model/home/dashboard_modal.dart';
+import '../../view/contact_us/contact_us_screen.dart';
 import '../../view/home/home_screen.dart';
+import '../../view/profile/profile_screen.dart';
 
 class HomeController extends GetxController {
   RxInt pageIndex = 0.obs;
@@ -37,8 +39,8 @@ class HomeController extends GetxController {
   List<Widget> pages = [
     const HomeScreen(),
     const AboutUsScreen(),
-    const HomeScreen(),
-    const HomeScreen(),
+    const ContactUsScreen(),
+    const ProfileScreen(),
   ].obs;
 
   // final YoutubePlayerController controller = YoutubePlayerController(

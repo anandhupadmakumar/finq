@@ -29,7 +29,7 @@ class _BlogsScreenState extends State<BlogsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: ColorResources.colorWhite,
-      appBar: customAppBar(title: 'Blogs'),
+      appBar: CustomAppbar.customAppBar(title: 'Blogs'),
       body: SingleChildScrollView(
         child: GetBuilder<BlogsController>(builder: (eventData) {
           return eventData.blogsData != null

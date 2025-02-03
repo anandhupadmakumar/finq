@@ -28,7 +28,7 @@ class _EventScreenState extends State<EventScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: ColorResources.colorWhite,
-      appBar: customAppBar(title: 'Events'),
+      appBar: CustomAppbar.customAppBar(title: 'Events'),
       body: SingleChildScrollView(
         child: GetBuilder<EventController>(builder: (eventData) {
           return eventData.eventsData != null

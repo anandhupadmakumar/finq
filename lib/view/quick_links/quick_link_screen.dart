@@ -27,7 +27,7 @@ class _QuickLinkScreenState extends State<QuickLinkScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: ColorResources.colorWhite,
-      appBar: customAppBar(title: 'Quick Links'),
+      appBar: CustomAppbar.customAppBar(title: 'Quick Links'),
       body: Container(
         child: SingleChildScrollView(
           child: Column(

@@ -5,7 +5,10 @@ import 'package:get/get.dart';
 
 import '../../core/colors/color_resources.dart';
 
-PreferredSize customAppBar({required String title}) {
+
+class  CustomAppbar {
+
+static PreferredSize customAppBar({required String title,bool isBackButton=true}) {
   return PreferredSize(
       preferredSize: Size(130.w, 130.h),
       child: Container(
@@ -15,7 +18,7 @@ PreferredSize customAppBar({required String title}) {
         child: AppBar(
           centerTitle: true,
           backgroundColor: ColorResources.color670C38,
-          leading: IconButton(
+          leading: isBackButton==true?IconButton(
             padding: EdgeInsets.zero,
               onPressed: () {
                 Get.back();
@@ -33,7 +36,7 @@ PreferredSize customAppBar({required String title}) {
                     color: ColorResources.colorWhite,
                   ),
                 ),
-              )),
+              )):Container(),
           title: Text(
             title,
             style: TextStyle(
@@ -88,4 +91,7 @@ PreferredSize customAppBar({required String title}) {
       // )
 
       );
+  
+}
+
 }

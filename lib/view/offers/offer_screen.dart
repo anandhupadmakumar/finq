@@ -26,7 +26,7 @@ class _OfferScreenState extends State<OfferScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: customAppBar(title: 'Offers'),
+      appBar: CustomAppbar.customAppBar(title: 'Offers'),
       body: Container(
         padding: EdgeInsets.symmetric(horizontal: 15.w),
         child: SingleChildScrollView(

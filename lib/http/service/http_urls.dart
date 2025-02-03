@@ -12,6 +12,10 @@ class HttpUrls {
   static String blogs = '/blogs';
   static String news = '/news';
   static String logout = '/logout';
+  static String contact = '/contact';
+  static String profile = '/profile';
+
+
   static String link = '/link';
   static String resetPassword = '/resetpassword';
 }

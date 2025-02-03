@@ -25,7 +25,7 @@ class SignUpScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: ColorResources.colorWhite,
-      appBar: customAppBar(title: 'Sign Up'),
+      appBar: CustomAppbar.customAppBar(title: 'Sign Up'),
       body: Container(
         padding: EdgeInsets.symmetric(horizontal: 20.w),
         child: SingleChildScrollView(
