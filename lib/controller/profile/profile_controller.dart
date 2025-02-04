@@ -9,16 +9,30 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../http/service/http_request.dart';
 import '../../http/service/http_urls.dart';
 
-class ProfileController  extends GetxController {
+class ProfileController extends GetxController {
+  final HttpService httpService = HttpService();
+
+  ProfileModal? profileData;
+ final TextEditingController addressIndiaController = TextEditingController();
+  final TextEditingController indianContactController = TextEditingController();
+  final TextEditingController dobController = TextEditingController();
+  final TextEditingController firstNameController = TextEditingController();
+  final TextEditingController lastNameController = TextEditingController();
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController qatarIdController = TextEditingController();
+  final TextEditingController organizationController = TextEditingController();
+  final TextEditingController workingFecilityController = TextEditingController();
+  final TextEditingController mobileNumberController = TextEditingController();
+  final TextEditingController qchpNumberController = TextEditingController();
+  final TextEditingController qchpExpiryDateController = TextEditingController();
+  final TextEditingController joiningDateController = TextEditingController();
+  final TextEditingController nursingExperienceController = TextEditingController();
+  final TextEditingController designationController = TextEditingController();
 
 
+  bool isEdit = true;
 
-
-final HttpService httpService = HttpService();
-
-  ProfileModal? contactData;
-
-  contactApi(context) async {
+  profileApi(context) async {
     final SharedPreferences preferences = await SharedPreferences.getInstance();
 
     final userApiToken = preferences.getString('finq_api_token') ?? '';
@@ -33,13 +47,11 @@ final HttpService httpService = HttpService();
 
       final response =
           await httpService.postRequest(HttpUrls.profile, queryParameters);
-      
 
       if (response.statusCode == 200) {
         print('team data ${response.data}');
 
-        contactData = ProfileModal.fromJson(response.data);
-       
+        profileData = ProfileModal.fromJson(response.data);
       }
     } catch (e) {
       if (e is DioException) {
@@ -71,6 +83,4 @@ final HttpService httpService = HttpService();
 
     update();
   }
-
-
 }

@@ -52,15 +52,15 @@ class _QuickLinkScreenState extends State<QuickLinkScreen> {
                                     borderRadius: BorderRadius.circular(15.r),
                                     iconColor: ColorResources.colorBlack,
                                     textColor: ColorResources.colorBlack,
-                                    expendedBorderColor: ColorResources.color670C38,
+                                    expendedBorderColor:
+                                        ColorResources.color670C38,
                                     collapsedTextColor:
                                         ColorResources.colorBlack,
                                     collapsedIconColor:
                                         ColorResources.color670C38,
                                     collapsedBackgroundColor:
                                         ColorResources.colornew,
-                                    backgroundColor: ColorResources.colornew
-                                        ,
+                                    backgroundColor: ColorResources.colornew,
                                     title: Text(
                                       linkData.quickLinkData!.link[index].title,
                                     ),
@@ -80,8 +80,7 @@ class _QuickLinkScreenState extends State<QuickLinkScreen> {
                                               TextButton(
                                                 onPressed: () async {
                                                   await launchUrl(Uri.parse(
-                                                      linkData.quickLinkData!
-                                                          .link[index].link));
+                                                      'https://${linkData.quickLinkData!.link[index].link}'));
                                                 },
                                                 child: Text(
                                                   linkData.quickLinkData!

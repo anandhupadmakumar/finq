@@ -4,6 +4,7 @@ import 'package:finq/http/service/http_urls.dart';
 import 'package:finq/view/login/widgets/custom_login_button.dart';
 import 'package:finq/view/login/widgets/custom_textfield.dart';
 import 'package:finq/view/news/new_screen.dart';
+import 'package:finq/view/news_paper/news_paper_screen.dart';
 import 'package:finq/view/quick_links/quick_link_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -25,11 +26,10 @@ class _HomeScreenState extends State<HomeScreen> {
 
   final List<String> drawerTitles = [
     "Home",
-    "Profile",
     "Quick Links",
+    "News Paper",
     "Reset Password",
     "Help & Support",
-    "About",
     "Logout",
   ];
 
@@ -85,7 +85,6 @@ class _HomeScreenState extends State<HomeScreen> {
         width: 200.w,
         child: SingleChildScrollView(
           child: Column(
-            
             children: [
               Container(
                 height: 207.h,
@@ -115,17 +114,20 @@ class _HomeScreenState extends State<HomeScreen> {
                   title: Text(title),
                   onTap: () {
                     Navigator.pop(context);
-          
+
                     switch (title) {
                       case 'Home':
                         Get.back();
-          
+
                         break;
-          
+
                       case 'Quick Links':
                         Get.to(() => const QuickLinkScreen());
-          
+
                         break;
+
+                      case 'News Paper':
+                        Get.to(() => const NewsPaperScreen());
                       case 'Reset Password':
                         showDialog(
                             useSafeArea: false,
@@ -133,13 +135,15 @@ class _HomeScreenState extends State<HomeScreen> {
                             builder: (context) {
                               return Dialog(
                                 child: Container(
-                                  padding: EdgeInsets.symmetric(horizontal: 15.w),
+                                  padding:
+                                      EdgeInsets.symmetric(horizontal: 15.w),
                                   width: Get.width,
                                   height: 400.h,
                                   child: Form(
                                     key: homeController.resetFormKey,
                                     child: Column(
-                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
                                       children: [
                                         customTextField(
                                             focusNode: homeController
@@ -193,18 +197,18 @@ class _HomeScreenState extends State<HomeScreen> {
                               );
                             });
                         break;
-          
+
                       default:
                         Get.back();
                         break;
                     }
-          
+
                     if (title == "Logout") {
                       _showLogoutDialog(context);
                     } else {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text("Tapped on $title")),
-                      );
+                      // ScaffoldMessenger.of(context).showSnackBar(
+                      //   SnackBar(content: Text("Tapped on $title")),
+                      // );
                     }
                   },
                 );
@@ -346,10 +350,11 @@ class _HomeScreenState extends State<HomeScreen> {
                               (index) => Container(
                                 margin: EdgeInsets.only(left: 15.w),
                                 child: customCachedImageNetwork(
+                                  boxFit: BoxFit.cover,
                                   imgUrl:
                                       '${HttpUrls.newsImageBaseUrl}${homeDataGallery.dashboardData!.galleries[index].image}',
-                                  height: 300.w,
-                                  width: 300.w,
+                                  height: 200.w,
+                                  width: 200.w,
                                   borderRadius: 15.w,
                                 ),
                               ),
