@@ -1,6 +1,7 @@
 import 'package:finq/controller/home/home_controller.dart';
 import 'package:finq/core/colors/color_resources.dart';
 import 'package:finq/http/service/http_urls.dart';
+import 'package:finq/view/gallery/gallery_screen.dart';
 import 'package:finq/view/login/widgets/custom_login_button.dart';
 import 'package:finq/view/login/widgets/custom_textfield.dart';
 import 'package:finq/view/news/new_screen.dart';
@@ -10,9 +11,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 
+import '../../controller/profile/profile_controller.dart';
 import 'widgets/home_section_one.dart';
 import 'widgets/home_section_three.dart';
 import 'widgets/home_section_two.dart';
+import 'widgets/id_card_popup.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -32,9 +35,12 @@ class _HomeScreenState extends State<HomeScreen> {
     "Help & Support",
     "Logout",
   ];
+  final ProfileController profileController = Get.put(ProfileController());
 
   @override
   void initState() {
+    profileController.profileApi(context);
+
     homeController.homeScrollController.addListener(() {
       if (homeController.homeScrollController.hasClients &&
           homeController.homeScrollController.offset > 80 &&
@@ -96,16 +102,28 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
                 child: Container(
-                  color: Colors.black.withOpacity(0.5),
+                  color: Colors.black.withOpacity(0.7),
                   child: Center(
-                    child: Text(
-                      "FINQ",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 32.sp,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
+                    child: Container(
+                        width: 100.w,
+                        height: 50.h,
+                        decoration: const BoxDecoration(
+                          // color: Colors.white,
+
+                          image: DecorationImage(
+                            fit: BoxFit.cover,
+                            image: AssetImage('assets/LOGO FINQUE.png'),
+                          ),
+                        )),
+
+                    // Text(
+                    //   "FINQ",
+                    //   style: TextStyle(
+                    //     color: Colors.white,
+                    //     fontSize: 32.sp,
+                    //     fontWeight: FontWeight.bold,
+                    //   ),
+                    // ),
                   ),
                 ),
               ),
@@ -212,7 +230,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     }
                   },
                 );
-              }).toList(),
+              }),
             ],
           ),
         ),
@@ -287,16 +305,26 @@ class _HomeScreenState extends State<HomeScreen> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 homeData.dashboardData != null
-                                    ? Container(
-                                        height: 60.h,
-                                        width: 60.w,
-                                        decoration: BoxDecoration(
-                                          image: DecorationImage(
-                                              fit: BoxFit.cover,
-                                              image: NetworkImage(
-                                                  '${HttpUrls.imageBaseUrl}/${homeData.dashboardData!.users.photo}')),
-                                          color: Colors.white,
-                                          shape: BoxShape.circle,
+                                    ? InkWell(
+                                        onTap: () {
+                                          if (profileController.profileData !=
+                                              null) {
+                                            showIdCardPopup(context,
+                                                userData: profileController
+                                                    .profileData!.profile);
+                                          }
+                                        },
+                                        child: Container(
+                                          height: 60.h,
+                                          width: 60.w,
+                                          decoration: BoxDecoration(
+                                            image: DecorationImage(
+                                                fit: BoxFit.cover,
+                                                image: NetworkImage(
+                                                    '${HttpUrls.imageBaseUrl}/${homeData.dashboardData!.users.photo}')),
+                                            color: Colors.white,
+                                            shape: BoxShape.circle,
+                                          ),
                                         ),
                                       )
                                     : Container(),
@@ -334,7 +362,9 @@ class _HomeScreenState extends State<HomeScreen> {
               HomeSectionThree(),
               const SizedBox(height: 20),
               SectionTwo(
-                onTap: () {},
+                onTap: () {
+                  Get.to(() => const GalleryScreen());
+                },
                 title: 'Gallery',
               ),
               const SizedBox(height: 15),
@@ -347,15 +377,23 @@ class _HomeScreenState extends State<HomeScreen> {
                           child: Row(
                             children: List.generate(
                               homeDataGallery.dashboardData!.galleries.length,
-                              (index) => Container(
-                                margin: EdgeInsets.only(left: 15.w),
-                                child: customCachedImageNetwork(
-                                  boxFit: BoxFit.cover,
-                                  imgUrl:
-                                      '${HttpUrls.newsImageBaseUrl}${homeDataGallery.dashboardData!.galleries[index].image}',
-                                  height: 200.w,
-                                  width: 200.w,
-                                  borderRadius: 15.w,
+                              (index) => InkWell(
+                                onTap: () {
+                                  Get.to(() => const GalleryScreen());
+                                },
+                                child: Container(
+                                  padding: EdgeInsets.only(
+                                    left: 10.w,
+                                  ),
+                                  // margin: EdgeInsets.only(left: 15.w),
+                                  child: customCachedImageNetwork(
+                                    boxFit: BoxFit.cover,
+                                    imgUrl:
+                                        '${HttpUrls.newsImageBaseUrl}${homeDataGallery.dashboardData!.galleries[index].image}',
+                                    height: 300.h,
+                                    width: Get.width - 30.w,
+                                    borderRadius: 0.w,
+                                  ),
                                 ),
                               ),
                             ),

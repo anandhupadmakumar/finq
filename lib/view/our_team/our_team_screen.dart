@@ -266,7 +266,26 @@ class _OurTeamScreenState extends State<OurTeamScreen> {
             }),
             SizedBox(
               height: 20.h,
-            )
+            ),
+            GetBuilder<OurTeamController>(builder: (ourTeamData) {
+              return ourTeamData.teamsData != null
+                  ? Column(
+                      children: List.generate(
+                          ourTeamData.teamsData!.years.length,
+                          (index) => Container(
+                                margin: EdgeInsets.only(
+                                    left: 15.w, right: 15.w, top: 15.h),
+                                child: customCachedImageNetwork(
+                                    boxFit: BoxFit.contain,
+                                    imgUrl:
+                                        '${HttpUrls.newsImageBaseUrl}${ourTeamData.teamsData!.years[index].image}',
+                                    height: 400.h,
+                                    width: Get.width,
+                                    borderRadius: 15.r),
+                              )),
+                    )
+                  : Container();
+            }),
           ],
         ),
       ),

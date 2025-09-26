@@ -20,7 +20,7 @@ class BlogsModal {
 
   factory BlogsModal.fromJson(Map<String, dynamic> json) => BlogsModal(
         status: json["status"],
-        news: List<News>.from(json["news"].map((x) => News.fromJson(x))),
+        news: List<News>.from(json["blog"].map((x) => News.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
@@ -62,15 +62,15 @@ class News {
 
   factory News.fromJson(Map<String, dynamic> json) => News(
         id: json["id"].toString(),
-        title: json["title"],
-        slug: json["slug"],
+        title: json["title"] ?? '',
+        slug: json["slug"] ?? '',
         date: DateTime.parse(json["date"]),
-        image: json["image"],
-        description: json["description"],
-        metaTitle: json["meta_title"],
-        metaKey: json["meta_key"],
-        metaDescription: json["meta_description"],
-        isFeatured: json["isFeatured"],
+        image: json["image"] ?? '',
+        description: json["description"] ?? '',
+        metaTitle: json["meta_title"] ?? '',
+        metaKey: json["meta_key"] ?? '',
+        metaDescription: json["meta_description"] ?? '',
+        isFeatured: json["isFeatured"] ?? '',
         status: json["status"],
         createdAt: DateTime.parse(json["created_at"]),
         updatedAt: DateTime.parse(json["updated_at"]),

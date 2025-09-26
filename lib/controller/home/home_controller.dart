@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../http/service/firebase/notification_service.dart';
 import '../../http/service/http_request.dart';
 import '../../model/home/dashboard_modal.dart';
 import '../../view/contact_us/contact_us_screen.dart';
@@ -124,6 +125,7 @@ class HomeController extends GetxController {
         'user_id': userId,
         'old_password': oldPasswordController.text,
         'new_password': newPasswordController.text,
+        'new_password_confirmation': confirmPasswordController.text,
       };
       print(queryParameters);
 
@@ -180,6 +182,8 @@ class HomeController extends GetxController {
           await httpService.postRequest(HttpUrls.logout, queryParameters);
 
       if (response.statusCode == 200) {
+        NotificationService.instance.unsubscribeFromTopic();
+        preferences.clear();
         preferences.clear();
         Get.offAll(() => LoginScreen());
         print('logout data ${response.data}');

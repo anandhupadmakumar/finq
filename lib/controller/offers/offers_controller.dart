@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:developer';
 
 import 'package:dio/dio.dart';
 import 'package:finq/http/service/http_request.dart';
@@ -34,7 +35,7 @@ class OffersController extends GetxController {
         // print('dashboard data ${response.data}');
 
         offerData = OffersModal.fromJson(response.data);
-        print('dashboard modal data ${offerData!.offers[0].image}');
+        print('dashboard modal data ${jsonEncode(response.data)}');
 
         // cancelLoader();
       }

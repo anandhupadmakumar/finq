@@ -39,17 +39,13 @@ class LoginScreen extends StatelessWidget {
                   children: [
                     customTextField(
                       validator: loginController.validateQatarId,
-                      inputFormatters: [
-                        FilteringTextInputFormatter.digitsOnly,
-                      ],
                       onChanged: (value) {
                         loginController.formKey.currentState?.validate();
                         loginController.qatarIdError.value = '';
                       },
-                      keyboardType: TextInputType.number,
                       controller: loginController.qatarIdController,
                       prefixIcon: Icons.person_2_outlined,
-                      hintText: 'Qatar ID',
+                      hintText: 'Email',
                     ),
                     SizedBox(
                       height: 20.h,

@@ -12,15 +12,18 @@ String profileModalToJson(ProfileModal data) => json.encode(data.toJson());
 class ProfileModal {
   int status;
   Profile profile;
+  String? image;
 
   ProfileModal({
     required this.status,
     required this.profile,
+    required this.image,
   });
 
   factory ProfileModal.fromJson(Map<String, dynamic> json) => ProfileModal(
         status: json["status"],
-        profile: Profile.fromJson(json["news"]),
+        profile: Profile.fromJson(json["userData"]),
+        image: json["image"]?.toString(),
       );
 
   Map<String, dynamic> toJson() => {
@@ -34,7 +37,7 @@ class Profile {
   String userId;
   String firstname;
   String lastname;
-  DateTime dob;
+  dynamic dob;
   String email;
   String gender;
   String bloodGrp;
@@ -45,19 +48,21 @@ class Profile {
   String qphone1;
   dynamic qphone2;
   String qchpnum;
-  DateTime qchpexpry;
+  dynamic qchpexpry;
   dynamic indiacontact;
   String eduquali;
   String designation;
   dynamic dojoin;
   String totalexp;
   String interest;
-  DateTime regdate;
+  dynamic regdate;
   String photo;
   String finqid;
   dynamic status;
-  DateTime createdAt;
-  DateTime updatedAt;
+  dynamic createdAt;
+  dynamic updatedAt;
+
+  String idcardExpiry;
 
   Profile({
     required this.id,
@@ -88,37 +93,47 @@ class Profile {
     required this.status,
     required this.createdAt,
     required this.updatedAt,
+    required this.idcardExpiry,
   });
 
   factory Profile.fromJson(Map<String, dynamic> json) => Profile(
-        id: json["id"].toString(),
-        userId: json["user_id"],
-        firstname: json["firstname"],
-        lastname: json["lastname"],
-        dob: DateTime.parse(json["dob"]),
-        email: json["email"],
-        gender: json["gender"],
-        bloodGrp: json["blood_grp"],
-        qid: json["qid"],
-        addressind: json["addressind"],
-        organisation: json["organisation"],
-        workfacility: json["workfacility"],
-        qphone1: json["qphone1"],
-        qphone2: json["qphone2"],
-        qchpnum: json["qchpnum"],
-        qchpexpry: DateTime.parse(json["qchpexpry"]),
-        indiacontact: json["indiacontact"],
-        eduquali: json["eduquali"],
-        designation: json["designation"],
-        dojoin: json["dojoin"],
-        totalexp: json["totalexp"],
-        interest: json["interest"],
-        regdate: DateTime.parse(json["regdate"]),
-        photo: json["photo"],
-        finqid: json["finqid"],
-        status: json["status"],
-        createdAt: DateTime.parse(json["created_at"]),
-        updatedAt: DateTime.parse(json["updated_at"]),
+        id: json["id"]?.toString() ?? '',
+        userId: json["user_id"] ?? '',
+        firstname: json["firstname"] ?? '',
+        lastname: json["lastname"] ?? '',
+        dob: json["dob"] != null ? DateTime.tryParse(json["dob"]) : null,
+        email: json["email"] ?? '',
+        gender: json["gender"] ?? '',
+        bloodGrp: json["blood_grp"] ?? '',
+        qid: json["qid"] ?? '',
+        addressind: json["addressind"] ?? '',
+        organisation: json["organisation"] ?? '',
+        workfacility: json["workfacility"] ?? '',
+        qphone1: json["qphone1"] ?? '',
+        qphone2: json["qphone2"] ?? '',
+        qchpnum: json["qchpnum"] ?? '',
+        qchpexpry: json["qchpexpry"] != null
+            ? DateTime.tryParse(json["qchpexpry"])
+            : null,
+        indiacontact: json["indiacontact"] ?? '',
+        eduquali: json["eduquali"] ?? '',
+        designation: json["designation"] ?? '',
+        dojoin: json["dojoin"] ?? '',
+        totalexp: json["totalexp"] ?? '',
+        interest: json["interest"] ?? '',
+        regdate:
+            json["regdate"] != null ? DateTime.tryParse(json["regdate"]) : null,
+        photo: json["image"] ?? '',
+        finqid: json["finqid"] ?? '',
+        status: json["status"].toString() ,
+        createdAt: json["created_at"] != null
+            ? DateTime.tryParse(json["created_at"])
+            : null,
+        updatedAt: json["updated_at"] != null
+            ? DateTime.tryParse(json["updated_at"])
+            : null,
+
+            idcardExpiry: json['expiry_date'].toString(),
       );
 
   Map<String, dynamic> toJson() => {

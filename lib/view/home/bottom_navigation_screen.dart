@@ -1,10 +1,11 @@
 import 'package:finq/controller/home/home_controller.dart';
+import 'package:finq/controller/profile/profile_controller.dart';
 import 'package:finq/core/colors/color_resources.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class BottomNavigationScreen extends StatefulWidget {
-  BottomNavigationScreen({super.key});
+  const BottomNavigationScreen({super.key});
 
   @override
   State<BottomNavigationScreen> createState() => _BottomNavigationScreenState();
@@ -12,9 +13,11 @@ class BottomNavigationScreen extends StatefulWidget {
 
 class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
   final HomeController homeController = Get.put(HomeController());
+ 
   @override
   void initState() {
     homeController.dashBoardApi(context);
+    
     super.initState();
   }
 
@@ -46,6 +49,10 @@ class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
               selectedItemColor: ColorResources.color670C38,
               unselectedItemColor: ColorResources.color717789,
               onTap: (index) {
+                if (index != 0) {
+                  homeController.isCollapsed.value = false;
+                }
+
                 homeController.pageIndex.value = index;
               },
               items: const [

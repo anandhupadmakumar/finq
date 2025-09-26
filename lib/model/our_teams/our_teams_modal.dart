@@ -12,13 +12,16 @@ String teamsModalToJson(TeamsModal data) => json.encode(data.toJson());
 class TeamsModal {
   List<President> presidents;
   List<Founder> founders;
+  List<Year> years;
 
   TeamsModal({
+    required this.years,
     required this.presidents,
     required this.founders,
   });
 
   factory TeamsModal.fromJson(Map<String, dynamic> json) => TeamsModal(
+        years: List<Year>.from(json["year"].map((x) => Year.fromJson(x))),
         presidents: List<President>.from(
             json["presidents"].map((x) => President.fromJson(x))),
         founders: List<Founder>.from(
@@ -50,6 +53,38 @@ class Founder {
         id: json["id"].toString(),
         name: json["name"],
         image: json["image"],
+        createdAt: DateTime.parse(json["created_at"]),
+        updatedAt: DateTime.parse(json["updated_at"]),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "name": name,
+        "image": image,
+        "created_at": createdAt.toIso8601String(),
+        "updated_at": updatedAt.toIso8601String(),
+      };
+}
+
+class Year {
+  String id;
+  String name;
+  String image;
+  DateTime createdAt;
+  DateTime updatedAt;
+
+  Year({
+    required this.id,
+    required this.name,
+    required this.image,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+
+  factory Year.fromJson(Map<String, dynamic> json) => Year(
+        id: json["id"].toString(),
+        name: json["title"],
+        image: json["image"] ?? '',
         createdAt: DateTime.parse(json["created_at"]),
         updatedAt: DateTime.parse(json["updated_at"]),
       );

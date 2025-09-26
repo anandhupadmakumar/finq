@@ -17,17 +17,20 @@ class HttpService {
       String endUrl, Map<String, dynamic> body) async {
     showLoader();
     SharedPreferences preferences = await SharedPreferences.getInstance();
-
+    final userApiToken = preferences.getString('finq_api_token') ?? '';
     final String url = HttpUrls.baseUrl + endUrl;
+    print('URL: $url');
+    print('Request Body: $body');
     try {
       final response = await _dio.post(
         url,
-        data: dio.FormData.fromMap(body),
+        queryParameters: body,
+        data: jsonEncode(body),
         options: dio.Options(
           headers: {
-            'Content-Type': 'multipart/form-data',
+            'Content-Type': 'application/json',
             'Authorization':
-                'Bearer YOUR_ACCESS_TOKEN', // Replace with your actual token if needed
+                'Bearer $userApiToken', // Replace with your actual token if needed
           },
         ),
       );

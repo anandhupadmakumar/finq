@@ -48,7 +48,8 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                       height: 20.h,
                     ),
                     Container(
-                      height: 250.h,
+                      padding: EdgeInsets.all(10.r),
+                      // height: 260.h,
                       width: 250.w,
                       decoration: BoxDecoration(
                           color: ColorResources.colorWhite,
@@ -80,14 +81,13 @@ class _ContactUsScreenState extends State<ContactUsScreen> {
                             height: 20.h,
                           ),
                           SizedBox(
-                              width: 200.w,
                               child: Center(
-                                child: Text(
-                                    contactData.contactData!.contact.address,
-                                    style: TextStyle(
-                                        fontSize: 14.sp,
-                                        fontWeight: FontWeight.w400)),
-                              )),
+                            child: Text(
+                                contactData.contactData!.contact.address,
+                                style: TextStyle(
+                                    fontSize: 14.sp,
+                                    fontWeight: FontWeight.w400)),
+                          )),
                         ],
                       ),
                     ),

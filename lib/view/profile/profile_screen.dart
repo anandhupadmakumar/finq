@@ -77,9 +77,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               ),
                               CircleAvatar(
                                 radius: 50.r,
-                                backgroundColor: Colors.red,
+                                backgroundColor: ColorResources.color670C38,
                                 backgroundImage: NetworkImage(
-                                  '${HttpUrls.imageBaseUrl}/${profileData.profileData!.profile.photo}',
+                                  '${HttpUrls.imageBaseUrl}${profileData.profileData!.profile.photo}',
                                 ),
                               ),
                               SizedBox(
@@ -108,7 +108,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 height: 10.h,
                               ),
                               Text(
-                                profileData.profileData!.profile.qphone1,
+                                profileData.profileData!.profile.qid,
                                 style: TextStyle(
                                     color: ColorResources.color670C38,
                                     fontSize: 14.sp,
@@ -117,9 +117,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               SizedBox(
                                 height: 10.h,
                               ),
-
                               Text(
-                                profileData.profileData!.profile.qid,
+                                profileData.profileData!.profile.qphone1,
                                 style: TextStyle(
                                     color: ColorResources.color670C38,
                                     fontSize: 14.sp,

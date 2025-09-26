@@ -13,7 +13,9 @@ import 'package:get/get.dart';
 import '../../controller/news/news_controller.dart';
 
 class NewsScreen extends StatefulWidget {
-  const NewsScreen({super.key});
+  const NewsScreen({
+    super.key,
+  });
 
   @override
   State<NewsScreen> createState() => _NewsScreenState();
@@ -24,6 +26,7 @@ class _NewsScreenState extends State<NewsScreen> {
   @override
   void initState() {
     eventController.newsApi(context);
+
     super.initState();
   }
 

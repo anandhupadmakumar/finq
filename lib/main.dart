@@ -1,12 +1,27 @@
+import 'package:finq/firebase_options.dart';
 import 'package:finq/view/home/bottom_navigation_screen.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'http/service/firebase/notification_service.dart';
 import 'view/login/login_screen.dart';
 
-void main() {
+main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
+  NotificationService.instance.initialize();
+
+  NotificationService.instance.setupFlutterNotification();
+  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+
+  NotificationService.ensureAPNSToken();
   runApp(const MyApp());
 }
 
@@ -51,7 +66,7 @@ class MyApp extends StatelessWidget {
         future: isUserLogin(),
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return CircularProgressIndicator();
+            return const CircularProgressIndicator();
           } else if (snapshot.hasData && snapshot.data == true) {
             return BottomNavigationScreen();
           } else {

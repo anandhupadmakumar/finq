@@ -17,12 +17,15 @@ class SignUpController extends GetxController {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController qatarIdController = TextEditingController();
   final TextEditingController organizationController = TextEditingController();
-  final TextEditingController workingFecilityController = TextEditingController();
+  final TextEditingController workingFecilityController =
+      TextEditingController();
   final TextEditingController mobileNumberController = TextEditingController();
   final TextEditingController qchpNumberController = TextEditingController();
-  final TextEditingController qchpExpiryDateController = TextEditingController();
+  final TextEditingController qchpExpiryDateController =
+      TextEditingController();
   final TextEditingController joiningDateController = TextEditingController();
-  final TextEditingController nursingExperienceController = TextEditingController();
+  final TextEditingController nursingExperienceController =
+      TextEditingController();
   final TextEditingController designationController = TextEditingController();
 
   final HttpService httpService = HttpService();
@@ -201,7 +204,8 @@ class SignUpController extends GetxController {
         imageFile = await dio.MultipartFile.fromFile(
           passportPhoto!.path,
           filename: path.basename(passportPhoto!.path),
-          contentType: MediaType('image', 'jpeg'), // Adjust the content type as needed
+          contentType:
+              MediaType('image', 'jpeg'), // Adjust the content type as needed
         );
       }
 
@@ -209,7 +213,8 @@ class SignUpController extends GetxController {
         qidFile = await dio.MultipartFile.fromFile(
           qatarIdScan!.path,
           filename: path.basename(qatarIdScan!.path),
-          contentType: MediaType('image', 'jpeg'), // Adjust the content type as needed
+          contentType:
+              MediaType('image', 'jpeg'), // Adjust the content type as needed
         );
       }
 
@@ -217,7 +222,8 @@ class SignUpController extends GetxController {
         idCardFile = await dio.MultipartFile.fromFile(
           nursingIdScan!.path,
           filename: path.basename(nursingIdScan!.path),
-          contentType: MediaType('image', 'jpeg'), // Adjust the content type as needed
+          contentType:
+              MediaType('image', 'jpeg'), // Adjust the content type as needed
         );
       }
 
@@ -248,18 +254,19 @@ class SignUpController extends GetxController {
 
       print('Request Data: $requestData');
 
-      final response = await httpService.postRequest(HttpUrls.registration, requestData);
+      final response =
+          await httpService.postRequest(HttpUrls.registration, requestData);
 
       print('Response Data: ${response.data}');
 
       if (response.statusCode == 200) {
+        clearValues();
+        Get.back();
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Registration Successful'),
           ),
         );
-        clearValues();
-        Get.back();
       }
     } catch (e) {
       if (e is dio.DioException) {
@@ -270,7 +277,8 @@ class SignUpController extends GetxController {
         String errorMessage = 'An error occurred';
         if (e.response != null && e.response?.data != null) {
           try {
-            final Map<String, dynamic> responseData = jsonDecode(e.response?.data.toString() ?? '');
+            final Map<String, dynamic> responseData =
+                jsonDecode(e.response?.data.toString() ?? '');
             errorMessage = responseData['error'] ?? 'An error occurred';
           } catch (jsonError) {
             errorMessage = e.response?.data['error'] ?? '';
@@ -293,6 +301,4 @@ class SignUpController extends GetxController {
       }
     }
   }
-
-
 }

@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../http/service/firebase/notification_service.dart';
 import '../../model/login/login_modal.dart';
 import '../../view/home/bottom_navigation_screen.dart';
 
@@ -25,7 +26,7 @@ class LoginController extends GetxController {
 
   String? validateQatarId(String? value) {
     if (value == null || value.isEmpty) {
-      return 'Qatar ID is required';
+      return 'Email is Required';
     }
 
     // else if (value.length != 11 || !RegExp(r'^[0-9]+$').hasMatch(value)) {
@@ -55,60 +56,86 @@ class LoginController extends GetxController {
     return null;
   }
 
-  login(context) async {
+  login(BuildContext context) async {
     final SharedPreferences preferences = await SharedPreferences.getInstance();
     try {
       final queryParameters = {
-        'qid': qatarIdController.text,
+        'email': qatarIdController.text,
         'password': passwordController.text,
       };
 
-      final response =
-          await httpService.postRequest(HttpUrls.login, queryParameters);
-      print(response.data);
+      final response = await Dio().post(
+        HttpUrls.baseUrl + HttpUrls.login,
+        data: jsonEncode(queryParameters),
+        options: Options(
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        ),
+      );
+
+      // await httpService.postRequest(HttpUrls.login, queryParameters);
+      print('Response Data: ${response.data}');
 
       if (response.statusCode == 200) {
-        print('${response.data}');
+        // ✅ Successful login
         loginData = LoginModal.fromJson(response.data);
-        print(loginData?.user.apiToken);
+        print('API Token: ${loginData?.user.apiToken}');
+
         if (loginData != null) {
           preferences.setString('finq_user_id', loginData!.user.id);
           preferences.setString('finq_api_token', loginData!.user.apiToken);
-
-          preferences.setString('finq_user_name',
-              '${loginData?.user.firstname} ${loginData!.user.lastname}');
+          preferences.setString(
+            'finq_user_name',
+            '${loginData?.user.firstname} ${loginData!.user.lastname}',
+          );
         }
 
         qatarIdController.clear();
         passwordController.clear();
-        
 
-        Get.offAll(() => BottomNavigationScreen());
+        NotificationService.subscribeToTopic();
+
+        Get.offAll(() => const BottomNavigationScreen());
       }
     } catch (e) {
       if (e is DioException) {
+        // print('DioException RAW RESPONSE: ${e.}');
+        print('DioException STATUS CODE: ${e.response?.statusCode}');
         String errorMessage = 'An error occurred';
+
         if (e.response != null && e.response?.data != null) {
-          try {
-            final Map<String, dynamic> responseData =
-                jsonDecode(e.response?.data.toString() ?? '');
-            errorMessage = responseData['Message'] ?? 'An error occurred';
-          } catch (jsonError) {
-            // errorMessage = e.response?.data['Message'] ?? '';
+          print('DioException Response: ${e.response?.data}');
+
+          final responseData = e.response?.data;
+
+          if (responseData is Map<String, dynamic>) {
+            // ✅ Directly use map
+            errorMessage = responseData['error'] ?? 'An error occurred';
+          } else {
+            // ✅ If it's raw String, decode it
+            try {
+              final decoded = jsonDecode(responseData.toString());
+              errorMessage = decoded['error'] ?? 'An error occurred';
+            } catch (jsonError) {
+              print('JSON Decode Error: $jsonError');
+              errorMessage = 'Email or password is incorrect';
+            }
           }
         } else {
-          errorMessage = jsonDecode(e.message ?? '')['Message'];
+          // No server response, likely network issue
+          print('DioException without response: ${e.message}');
+          errorMessage = 'Network error. Please try again.';
         }
+
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Error: $errorMessage'),
-          ),
+          SnackBar(content: Text(errorMessage), backgroundColor: Colors.red),
         );
       } else {
+        // Other unexpected errors
+        print('Unexpected Error: $e');
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Error: $e'),
-          ),
+          SnackBar(content: Text('Unexpected error: $e')),
         );
       }
     }

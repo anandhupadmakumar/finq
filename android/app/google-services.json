@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "158036776927",
+    "project_id": "finq-34b00",
+    "storage_bucket": "finq-34b00.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:158036776927:android:848ef9e2e1be2380b3966a",
+        "android_client_info": {
+          "package_name": "com.dhisha.finq"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA-JnmGaecyLbT6VWaLCd0wGBJniFk1J6o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

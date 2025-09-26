@@ -8,10 +8,20 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../http/service/http_request.dart';
 import '../../http/service/http_urls.dart';
-
+import '../../model/events/event_comment_model.dart';
 
 class EventController extends GetxController {
   final HttpService httpService = HttpService();
+  final formKey = GlobalKey<FormState>();
+  final fullNameController = TextEditingController();
+  final eventNameController = TextEditingController();
+  final emailController = TextEditingController();
+  final phoneController = TextEditingController();
+  final qchpNumController = TextEditingController();
+  final qidNumController = TextEditingController();
+  final commentController = TextEditingController();
+
+  List<EventComment> eventCommentList = [];
 
   EventModal? eventsData;
 
@@ -65,5 +75,236 @@ class EventController extends GetxController {
     }
 
     update();
+  }
+
+  addEventComment({
+    required BuildContext context,
+    required String message,
+    required String eventId,
+  }) async {
+    final SharedPreferences preferences = await SharedPreferences.getInstance();
+
+    final userApiToken = preferences.getString('finq_api_token') ?? '';
+
+    final userId = preferences.getString('finq_user_id') ?? '0';
+    try {
+      final queryParameters = {
+        'api_token': userApiToken,
+        'user_id': userId,
+        'event_id': eventId,
+        'message': message,
+      };
+      print(queryParameters);
+
+      final response = await httpService.postRequest(
+          HttpUrls.eventAddComments, queryParameters);
+
+      if (response.statusCode == 200) {
+        print('team data ${jsonEncode(response.data)}');
+
+        commentController.clear();
+
+        eventComments(context);
+      }
+    } catch (e) {
+      if (e is DioException) {
+        String errorMessage = 'An error occurred';
+        if (e.response != null && e.response?.data != null) {
+          try {
+            final Map<String, dynamic> responseData =
+                jsonDecode(e.response?.data.toString() ?? '');
+            errorMessage = responseData['Message'] ?? 'An error occurred';
+          } catch (jsonError) {
+            // errorMessage = e.response?.data['Message'] ?? '';
+          }
+        } else {
+          errorMessage = jsonDecode(e.message ?? '')['Message'];
+        }
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Error: $errorMessage'),
+          ),
+        );
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Error: $e'),
+          ),
+        );
+      }
+    }
+
+    update();
+  }
+
+  eventRegister({
+    required BuildContext context,
+    required String eventId,
+    required String fullName,
+    required String email,
+    required String phone,
+    required String qchpNum,
+    required String qidNum,
+  }) async {
+    final SharedPreferences preferences = await SharedPreferences.getInstance();
+
+    final userApiToken = preferences.getString('finq_api_token') ?? '';
+
+    final userId = preferences.getString('finq_user_id') ?? '0';
+    try {
+      final queryParameters = {
+        'api_token': userApiToken,
+        'user_id': userId,
+        'event_id': eventId,
+        'name': fullName,
+        'email': email,
+        'phone': phone,
+        'QCHPnum': qchpNum,
+        'QIDnum': qidNum,
+      };
+      print(queryParameters);
+
+      final response = await httpService.postRequest(
+          HttpUrls.eventRegister, queryParameters);
+
+      if (response.statusCode == 200) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Event Registered Successfully'),
+          ),
+        );
+
+        Get.back();
+      }
+    } catch (e) {
+      if (e is DioException) {
+        String errorMessage = 'An error occurred';
+        if (e.response != null && e.response?.data != null) {
+          try {
+            final Map<String, dynamic> responseData =
+                jsonDecode(e.response?.data.toString() ?? '');
+            errorMessage = responseData['Message'] ?? 'An error occurred';
+          } catch (jsonError) {
+            // errorMessage = e.response?.data['Message'] ?? '';
+          }
+        } else {
+          errorMessage = jsonDecode(e.message ?? '')['Message'];
+        }
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Error: $errorMessage'),
+          ),
+        );
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Error: $e'),
+          ),
+        );
+      }
+    }
+
+    update();
+  }
+
+  clearEventData() {
+    fullNameController.clear();
+    emailController.clear();
+    phoneController.clear();
+    qchpNumController.clear();
+    qidNumController.clear();
+  }
+
+  eventComments(context) async {
+    final SharedPreferences preferences = await SharedPreferences.getInstance();
+
+    final userApiToken = preferences.getString('finq_api_token') ?? '';
+
+    final userId = preferences.getString('finq_user_id') ?? '0';
+    try {
+      final Map<String, dynamic> queryParameters = {};
+      print(queryParameters);
+
+      final response = await httpService.postRequest(
+          HttpUrls.eventComments, queryParameters);
+
+      if (response.statusCode == 200) {
+        print('team data ${jsonEncode(response.data)}');
+
+        final List<dynamic> commentList = response.data['comments'] ?? [];
+
+        eventCommentList = commentList
+            .map((comment) => EventComment.fromJson(comment))
+            .toList();
+
+        print('event comments ${commentList.length}');
+      }
+    } catch (e) {
+      if (e is DioException) {
+        String errorMessage = 'An error occurred';
+        if (e.response != null && e.response?.data != null) {
+          try {
+            final Map<String, dynamic> responseData =
+                jsonDecode(e.response?.data.toString() ?? '');
+            errorMessage = responseData['Message'] ?? 'An error occurred';
+          } catch (jsonError) {
+            // errorMessage = e.response?.data['Message'] ?? '';
+          }
+        } else {
+          errorMessage = jsonDecode(e.message ?? '')['Message'];
+        }
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Error: $errorMessage'),
+          ),
+        );
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Error: $e'),
+          ),
+        );
+      }
+    }
+
+    update();
+  }
+
+  @override
+  void onClose() {
+    fullNameController.dispose();
+    emailController.dispose();
+    phoneController.dispose();
+    qchpNumController.dispose();
+    qidNumController.dispose();
+    super.onClose();
+  }
+
+  String? validateFullName(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'Full name is required';
+    }
+    return null;
+  }
+
+  String? validateEmail(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'Email is required';
+    }
+    final emailRegex = RegExp(r"^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$");
+    if (!emailRegex.hasMatch(value)) {
+      return 'Enter a valid email address';
+    }
+    return null;
+  }
+
+  String? validatePhone(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'Phone number is required';
+    }
+    if (!RegExp(r'^\d{6,15}$').hasMatch(value)) {
+      return 'Enter a valid phone number';
+    }
+    return null;
   }
 }

@@ -20,7 +20,7 @@ class QuickLinkModal {
 
   factory QuickLinkModal.fromJson(Map<String, dynamic> json) => QuickLinkModal(
         status: json["status"],
-        link: List<News>.from(json["news"].map((x) => News.fromJson(x))),
+        link: List<News>.from(json["link"].map((x) => News.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
