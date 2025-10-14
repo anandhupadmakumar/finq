@@ -13,11 +13,13 @@ class BottomNavigationScreen extends StatefulWidget {
 
 class _BottomNavigationScreenState extends State<BottomNavigationScreen> {
   final HomeController homeController = Get.put(HomeController());
- 
+  final ProfileController profileController = Get.put(ProfileController());
+
   @override
   void initState() {
+    profileController.profileApi(context);
     homeController.dashBoardApi(context);
-    
+
     super.initState();
   }
 

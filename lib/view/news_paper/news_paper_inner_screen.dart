@@ -19,7 +19,7 @@ class _NewsPaperInnerScreenState extends State<NewsPaperInnerScreen> {
     return Scaffold(
       backgroundColor: ColorResources.colorWhite,
       appBar: CustomAppbar.customAppBar(title: 'News Paper'),
-      body: SfPdfViewer.network('${HttpUrls.newsImageBaseUrl}${widget.pdfUrl}'),
+      body: SfPdfViewer.network(widget.pdfUrl),
     );
   }
 }

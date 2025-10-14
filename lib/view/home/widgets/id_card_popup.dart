@@ -1,4 +1,3 @@
-
 import 'package:finq/model/profile/profile_modal.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -8,7 +7,7 @@ import '../../../core/colors/color_resources.dart';
 
 import '../../../http/service/http_urls.dart';
 
-void showIdCardPopup(BuildContext context, {required Profile userData}) {
+void showIdCardPopup(BuildContext context, {required ProfileModal userData}) {
   showDialog(
     context: context,
     builder: (_) => Dialog(
@@ -62,8 +61,8 @@ void showIdCardPopup(BuildContext context, {required Profile userData}) {
                 backgroundColor: Colors.purple,
                 child: CircleAvatar(
                   radius: 46.r,
-                  backgroundImage: NetworkImage(
-                      '${HttpUrls.imageBaseUrl}/${userData.photo}'),
+                  backgroundImage:
+                      NetworkImage('${HttpUrls.baseUrl}/${userData.image}'),
                 ),
               ),
 
@@ -94,7 +93,7 @@ void showIdCardPopup(BuildContext context, {required Profile userData}) {
                   InfoRow(label: "E-mail", value: userData.email),
                   InfoRow(
                       label: "Expiry",
-                      value: formatDate(userData.idcardExpiry)),
+                      value: formatDate(userData.expiredAt.toString())),
                 ],
               ),
             ],

@@ -3,6 +3,7 @@ import 'package:photo_view/photo_view.dart';
 import 'package:video_player/video_player.dart';
 import 'package:chewie/chewie.dart';
 
+import '../../widgets/custom_appbar.dart';
 import 'video_player_widget.dart';
 
 class MediaViewer extends StatefulWidget {
@@ -44,6 +45,7 @@ class _MediaViewerState extends State<MediaViewer> {
   Widget build(BuildContext context) {
     print('URL: ${widget.url}, isVideo: ${widget.isVideo}, tag: ${widget.tag}');
     return Scaffold(
+      appBar: CustomAppbar.customAppBar(title: '', isBackButton: true),
       backgroundColor: Colors.black,
       body: Center(
         child: Container(

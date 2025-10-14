@@ -39,7 +39,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   void initState() {
-    profileController.profileApi(context);
+   
 
     homeController.homeScrollController.addListener(() {
       if (homeController.homeScrollController.hasClients &&
@@ -311,7 +311,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                               null) {
                                             showIdCardPopup(context,
                                                 userData: profileController
-                                                    .profileData!.profile);
+                                                    .profileData!);
                                           }
                                         },
                                         child: Container(
@@ -321,7 +321,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                             image: DecorationImage(
                                                 fit: BoxFit.cover,
                                                 image: NetworkImage(
-                                                    '${HttpUrls.imageBaseUrl}/${homeData.dashboardData!.users.photo}')),
+                                                    '${HttpUrls.baseUrl}${profileController.profileData?.image}')),
                                             color: Colors.white,
                                             shape: BoxShape.circle,
                                           ),
@@ -376,7 +376,8 @@ class _HomeScreenState extends State<HomeScreen> {
                           padding: EdgeInsets.only(right: 10.w),
                           child: Row(
                             children: List.generate(
-                              homeDataGallery.dashboardData!.galleries.length,
+                              homeDataGallery.dashboardData!.dashboardData
+                                  .galleryItems.length,
                               (index) => InkWell(
                                 onTap: () {
                                   Get.to(() => const GalleryScreen());
@@ -389,7 +390,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   child: customCachedImageNetwork(
                                     boxFit: BoxFit.cover,
                                     imgUrl:
-                                        '${HttpUrls.newsImageBaseUrl}${homeDataGallery.dashboardData!.galleries[index].image}',
+                                        '${HttpUrls.baseUrl}${homeDataGallery.dashboardData!.dashboardData.galleryItems[index].mainPhoto}',
                                     height: 300.h,
                                     width: Get.width - 30.w,
                                     borderRadius: 0.w,

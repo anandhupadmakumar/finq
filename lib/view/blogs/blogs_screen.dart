@@ -35,7 +35,7 @@ class _BlogsScreenState extends State<BlogsScreen> {
           return eventData.blogsData != null
               ? Column(
                   children: List.generate(
-                  eventData.blogsData!.news.length,
+                  eventData.blogsData!.results.length,
                   (index) => Container(
                     margin:
                         EdgeInsets.symmetric(horizontal: 15.w, vertical: 20.w),
@@ -56,8 +56,7 @@ class _BlogsScreenState extends State<BlogsScreen> {
                     child: Column(
                       children: [
                         customCachedImageNetwork(
-                          imgUrl:
-                              '${HttpUrls.newsImageBaseUrl}${eventData.blogsData!.news[index].image}',
+                          imgUrl: eventData.blogsData!.results[index].image,
                           height: 203.w,
                           width: Get.width,
                           borderRadius: 15.r,
@@ -66,7 +65,7 @@ class _BlogsScreenState extends State<BlogsScreen> {
                           height: 15.w,
                         ),
                         Text(
-                          eventData.blogsData!.news[index].title,
+                          eventData.blogsData!.results[index].title,
                           style: TextStyle(
                               fontSize: 16.sp, fontWeight: FontWeight.w500),
                         ),
@@ -74,7 +73,7 @@ class _BlogsScreenState extends State<BlogsScreen> {
                           height: 15.w,
                         ),
                         HtmlWidget(
-                          eventData.blogsData!.news[index].description,
+                          eventData.blogsData!.results[index].description,
                         ),
                       ],
                     ),

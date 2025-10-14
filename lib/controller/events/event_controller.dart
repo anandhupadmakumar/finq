@@ -8,7 +8,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../http/service/http_request.dart';
 import '../../http/service/http_urls.dart';
+import '../../model/events/event_comment_list_model.dart';
 import '../../model/events/event_comment_model.dart';
+import '../profile/profile_controller.dart';
+
+final ProfileController profileController = Get.put(ProfileController());
 
 class EventController extends GetxController {
   final HttpService httpService = HttpService();
@@ -21,7 +25,7 @@ class EventController extends GetxController {
   final qidNumController = TextEditingController();
   final commentController = TextEditingController();
 
-  List<EventComment> eventCommentList = [];
+  EventCommentListModel? eventCommentList;
 
   EventModal? eventsData;
 
@@ -39,7 +43,7 @@ class EventController extends GetxController {
       print(queryParameters);
 
       final response =
-          await httpService.postRequest(HttpUrls.events, queryParameters);
+          await httpService.getRequest(HttpUrls.events, queryParameters);
 
       if (response.statusCode == 200) {
         print('team data ${jsonEncode(response.data)}');
@@ -85,26 +89,31 @@ class EventController extends GetxController {
     final SharedPreferences preferences = await SharedPreferences.getInstance();
 
     final userApiToken = preferences.getString('finq_api_token') ?? '';
+    await profileController.profileApi(context);
+
+    final userName =
+        "${profileController.profileData?.firstname ?? ''} ${profileController.profileData?.lastname ?? ''}";
+    final email = profileController.profileData?.email ?? '';
 
     final userId = preferences.getString('finq_user_id') ?? '0';
     try {
       final queryParameters = {
-        'api_token': userApiToken,
-        'user_id': userId,
-        'event_id': eventId,
-        'message': message,
+        "event_id": eventId,
+        "name": userName,
+        "email": email,
+        "message": message
       };
       print(queryParameters);
 
       final response = await httpService.postRequest(
           HttpUrls.eventAddComments, queryParameters);
 
-      if (response.statusCode == 200) {
+      if (response.statusCode == 200 || response.statusCode == 201) {
         print('team data ${jsonEncode(response.data)}');
 
         commentController.clear();
 
-        eventComments(context);
+        eventComments(context, eventId);
       }
     } catch (e) {
       if (e is DioException) {
@@ -153,21 +162,19 @@ class EventController extends GetxController {
     final userId = preferences.getString('finq_user_id') ?? '0';
     try {
       final queryParameters = {
-        'api_token': userApiToken,
-        'user_id': userId,
         'event_id': eventId,
-        'name': fullName,
+        'full_name': fullName,
         'email': email,
-        'phone': phone,
-        'QCHPnum': qchpNum,
-        'QIDnum': qidNum,
+        'phone_number': phone,
+        'qchp_number': qchpNum,
+        'qid_number': qidNum,
       };
       print(queryParameters);
 
       final response = await httpService.postRequest(
           HttpUrls.eventRegister, queryParameters);
 
-      if (response.statusCode == 200) {
+      if (response.statusCode == 200 || response.statusCode == 201) {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(
             content: Text('Event Registered Successfully'),
@@ -215,29 +222,24 @@ class EventController extends GetxController {
     qidNumController.clear();
   }
 
-  eventComments(context) async {
+  eventComments(context, eventId) async {
     final SharedPreferences preferences = await SharedPreferences.getInstance();
 
-    final userApiToken = preferences.getString('finq_api_token') ?? '';
-
-    final userId = preferences.getString('finq_user_id') ?? '0';
     try {
       final Map<String, dynamic> queryParameters = {};
       print(queryParameters);
 
-      final response = await httpService.postRequest(
-          HttpUrls.eventComments, queryParameters);
+      final response = await httpService.getRequest(
+          '/api/events/$eventId/comments/', queryParameters);
 
       if (response.statusCode == 200) {
         print('team data ${jsonEncode(response.data)}');
 
-        final List<dynamic> commentList = response.data['comments'] ?? [];
+        final commentList = response.data ?? [];
 
-        eventCommentList = commentList
-            .map((comment) => EventComment.fromJson(comment))
-            .toList();
+        eventCommentList = EventCommentListModel.fromJson(commentList);
 
-        print('event comments ${commentList.length}');
+        print('event comments ${eventCommentList?.results.length}');
       }
     } catch (e) {
       if (e is DioException) {

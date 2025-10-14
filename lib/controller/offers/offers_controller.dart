@@ -28,7 +28,7 @@ class OffersController extends GetxController {
       print(queryParameters);
 
       final response =
-          await httpService.postRequest(HttpUrls.offers, queryParameters);
+          await httpService.getRequest(HttpUrls.offers, queryParameters);
       // print(response.data);
 
       if (response.statusCode == 200) {

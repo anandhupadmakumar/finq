@@ -1,4 +1,3 @@
-
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
@@ -11,7 +10,6 @@ import '../../http/service/http_request.dart';
 import '../../http/service/http_urls.dart';
 
 class NewsController extends GetxController {
-
   final HttpService httpService = HttpService();
 
   NewsModal? newsData;
@@ -30,7 +28,7 @@ class NewsController extends GetxController {
       print(queryParameters);
 
       final response =
-          await httpService.postRequest(HttpUrls.news, queryParameters);
+          await httpService.getRequest(HttpUrls.news, queryParameters);
 
       if (response.statusCode == 200) {
         print('team data ${jsonEncode(response.data)}');

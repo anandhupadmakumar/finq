@@ -16,7 +16,7 @@ import '../../model/home/dashboard_modal.dart';
 class NewsDetailsScreen extends StatefulWidget {
   const NewsDetailsScreen({super.key, this.newsDAta});
 
-  final News? newsDAta;
+  final RecentNew? newsDAta;
 
   @override
   State<NewsDetailsScreen> createState() => _NewsDetailsScreenState();
@@ -59,7 +59,7 @@ class _NewsDetailsScreenState extends State<NewsDetailsScreen> {
                       children: [
                         customCachedImageNetwork(
                           imgUrl:
-                              '${HttpUrls.newsImageBaseUrl}${widget.newsDAta!.image}',
+                              '${HttpUrls.baseUrl}${widget.newsDAta!.image}',
                           height: 300.h,
                           width: Get.width,
                           borderRadius: 15.r,
@@ -76,7 +76,7 @@ class _NewsDetailsScreenState extends State<NewsDetailsScreen> {
                           height: 15.h,
                         ),
                         HtmlWidget(
-                          widget.newsDAta!.contant,
+                          widget.newsDAta!.description,
                           customStylesBuilder: (element) {
                             if (element.localName == 'p') {
                               return {

@@ -41,12 +41,12 @@ class _NewsPaperScreenState extends State<NewsPaperScreen> {
                 child: Center(
                   child: Column(
                     children: List.generate(
-                      newsLetterData.newsLetterData!.newsletter.length,
+                      newsLetterData.newsLetterData!.results.length,
                       (index) => InkWell(
                         onTap: () {
                           Get.to(() => NewsPaperInnerScreen(
                                 pdfUrl: newsLetterData
-                                    .newsLetterData!.newsletter[index].newsPdf,
+                                    .newsLetterData!.results[index].newsPdf,
                               ));
                         },
                         child: Container(
@@ -73,8 +73,8 @@ class _NewsPaperScreenState extends State<NewsPaperScreen> {
                               ),
                               customCachedImageNetwork(
                                   boxFit: BoxFit.contain,
-                                  imgUrl:
-                                      "${HttpUrls.newsImageBaseUrl}${newsLetterData.newsLetterData!.newsletter[index].image}",
+                                  imgUrl: newsLetterData
+                                      .newsLetterData!.results[index].newsImage,
                                   height: 400.h,
                                   width: Get.width,
                                   borderRadius: 15.r),
@@ -83,7 +83,7 @@ class _NewsPaperScreenState extends State<NewsPaperScreen> {
                               ),
                               Text(
                                 newsLetterData
-                                    .newsLetterData!.newsletter[index].title,
+                                    .newsLetterData!.results[index].title,
                                 style: TextStyle(
                                     fontSize: 16.sp,
                                     fontWeight: FontWeight.w500),
@@ -93,9 +93,7 @@ class _NewsPaperScreenState extends State<NewsPaperScreen> {
                               ),
                               Text(
                                 DateFormat('yyyy-MM-dd').format(newsLetterData
-                                    .newsLetterData!
-                                    .newsletter[index]
-                                    .newsDate),
+                                    .newsLetterData!.results[index].date),
                                 style: TextStyle(
                                     fontSize: 14.sp,
                                     fontWeight: FontWeight.w400),

@@ -13,8 +13,12 @@ import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:shimmer/shimmer.dart';
 
+import 'widget/comment_widget.dart';
+
 class EventScreen extends StatefulWidget {
-  const EventScreen({super.key});
+  const EventScreen({
+    super.key,
+  });
 
   @override
   State<EventScreen> createState() => _EventScreenState();
@@ -26,7 +30,7 @@ class _EventScreenState extends State<EventScreen> {
   void initState() {
     eventController.eventApi(context);
     eventController.clearEventData();
-    eventController.eventComments(context);
+
     super.initState();
   }
 
@@ -40,7 +44,7 @@ class _EventScreenState extends State<EventScreen> {
           return eventData.eventsData != null
               ? Column(
                   children: List.generate(
-                  eventData.eventsData!.news.length,
+                  eventData.eventsData!.results.length,
                   (index) => Container(
                     margin:
                         EdgeInsets.symmetric(horizontal: 15.w, vertical: 20.w),
@@ -61,8 +65,7 @@ class _EventScreenState extends State<EventScreen> {
                     child: Column(
                       children: [
                         customCachedImageNetwork(
-                          imgUrl:
-                              '${HttpUrls.newsImageBaseUrl}${eventData.eventsData!.news[index].image}',
+                          imgUrl: eventData.eventsData!.results[index].image,
                           height: 203.w,
                           width: Get.width,
                           borderRadius: 15.r,
@@ -71,7 +74,7 @@ class _EventScreenState extends State<EventScreen> {
                           height: 15.w,
                         ),
                         Text(
-                          eventData.eventsData!.news[index].title,
+                          eventData.eventsData!.results[index].title,
                           style: TextStyle(
                               fontSize: 16.sp, fontWeight: FontWeight.w500),
                         ),
@@ -79,7 +82,7 @@ class _EventScreenState extends State<EventScreen> {
                           height: 15.w,
                         ),
                         HtmlWidget(
-                          eventData.eventsData!.news[index].contant,
+                          eventData.eventsData!.results[index].description,
                         ),
                         SizedBox(
                           height: 10.w,
@@ -91,222 +94,232 @@ class _EventScreenState extends State<EventScreen> {
                               children: [
                                 IconButton(
                                   onPressed: () {
-                                    final commentList = eventData
-                                        .eventCommentList
-                                        .where((element) =>
-                                            element.eventId.toString() ==
-                                            eventData
-                                                .eventsData!.news[index].id)
-                                        .toList();
+                                    eventController.eventComments(
+                                        context,
+                                        eventData.eventsData!.results[index].id
+                                            .toString());
 
-                                    print(
-                                        'comment list ${commentList.length}   ${eventData.eventsData!.news[index].id}');
-
-                                    showModalBottomSheet(
-                                      context: context,
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.vertical(
-                                            top: Radius.circular(20.r)),
-                                      ),
-                                      builder: (ctx) {
-                                        return GetBuilder<EventController>(
-                                            builder: (eventCommentData) {
-                                          final commentList = eventCommentData
-                                              .eventCommentList
-                                              .where((element) =>
-                                                  element.eventId.toString() ==
-                                                  eventCommentData.eventsData!
-                                                      .news[index].id)
-                                              .toList();
-                                          return Scaffold(
-                                            bottomSheet: Container(
-                                              color: Colors.white,
-                                              child: Padding(
-                                                padding:
-                                                    const EdgeInsets.symmetric(
-                                                        horizontal: 12,
-                                                        vertical: 12),
-                                                child: TextFormField(
-                                                  // controller: controller
-                                                  //     .commentController,
-                                                  controller: eventController
-                                                      .commentController,
-                                                  decoration: InputDecoration(
-                                                    border:
-                                                        const OutlineInputBorder(),
-                                                    suffixIcon: IconButton(
-                                                        onPressed: () async {
-                                                          if (eventController
-                                                              .commentController
-                                                              .text
-                                                              .isNotEmpty) {
-                                                            await eventController
-                                                                .addEventComment(
-                                                              context: context,
-                                                              message:
-                                                                  eventController
-                                                                      .commentController
-                                                                      .text,
-                                                              eventId: eventData
-                                                                  .eventsData!
-                                                                  .news[index]
-                                                                  .id
-                                                                  .toString(),
-                                                            );
-                                                          } else {
-                                                            ScaffoldMessenger
-                                                                    .of(context)
-                                                                .showSnackBar(
-                                                              const SnackBar(
-                                                                content: Text(
-                                                                    'Please enter a comment'),
-                                                              ),
-                                                            );
-                                                          }
-                                                        },
-                                                        icon: const Icon(
-                                                            Icons.send)),
-                                                    hintText: 'Add a comment',
-                                                    hintStyle: TextStyle(
-                                                        fontSize: 12.sp,
-                                                        color: ColorResources
-                                                            .color717789),
-                                                  ),
-                                                  onFieldSubmitted:
-                                                      (value) async {
-                                                    // controller.update();
-                                                  },
-                                                ),
-                                              ),
-                                            ),
-                                            body: Container(
-                                              height: 400.h,
-                                              width: Get.width,
-                                              decoration: BoxDecoration(
-                                                color:
-                                                    ColorResources.colorWhite,
-                                                borderRadius: BorderRadius.only(
-                                                  topLeft:
-                                                      Radius.circular(20.r),
-                                                  topRight:
-                                                      Radius.circular(20.r),
-                                                ),
-                                              ),
-                                              child: Column(
-                                                children: [
-                                                  SizedBox(height: 10.h),
-                                                  Text(
-                                                    'Comments',
-                                                    style: TextStyle(
-                                                        fontSize: 16.sp,
-                                                        fontWeight:
-                                                            FontWeight.w500),
-                                                  ),
-                                                  SizedBox(height: 10.h),
-                                                  const Divider(),
-                                                  SizedBox(height: 10.h),
-                                                  commentList.isEmpty
-                                                      ? Center(
-                                                          child: Text(
-                                                            '${commentList.length} Comments',
-                                                            style: TextStyle(
-                                                                fontSize: 12.sp,
-                                                                color: ColorResources
-                                                                    .color717789),
-                                                          ),
-                                                        )
-                                                      : SingleChildScrollView(
-                                                          child: Column(
-                                                            crossAxisAlignment:
-                                                                CrossAxisAlignment
-                                                                    .start,
-                                                            children:
-                                                                List.generate(
-                                                                    commentList
-                                                                        .length,
-                                                                    (index) {
-                                                              return Container(
-                                                                width:
-                                                                    Get.width,
-                                                                padding:
-                                                                    EdgeInsets
-                                                                        .all(10
-                                                                            .w),
-                                                                margin: EdgeInsets
-                                                                    .only(
-                                                                        left: 10
-                                                                            .w,
-                                                                        right: 10
-                                                                            .w,
-                                                                        bottom:
-                                                                            10.h),
-                                                                decoration: BoxDecoration(
-                                                                    color: ColorResources
-                                                                        .colorWhite,
-                                                                    borderRadius:
-                                                                        BorderRadius.circular(10
-                                                                            .r),
-                                                                    border: Border.all(
-                                                                        color: ColorResources
-                                                                            .color670C38
-                                                                            .withOpacity(0.3))),
-                                                                child: Column(
-                                                                  crossAxisAlignment:
-                                                                      CrossAxisAlignment
-                                                                          .start,
-                                                                  children: [
-                                                                    Text(
-                                                                        commentList[index]
-                                                                            .name,
-                                                                        style: TextStyle(
-                                                                            fontSize:
-                                                                                14.sp,
-                                                                            fontWeight: FontWeight.bold)),
-                                                                    SizedBox(
-                                                                        height:
-                                                                            5.h),
-                                                                    Text(
-                                                                        commentList[index]
-                                                                            .message
-                                                                            .toString(),
-                                                                        style: TextStyle(
-                                                                            fontSize:
-                                                                                12.sp)),
-                                                                    SizedBox(
-                                                                        height:
-                                                                            5.h),
-                                                                    Text(
-                                                                        DateFormat().format(commentList[index]
-                                                                            .createdAt),
-                                                                        style: TextStyle(
-                                                                            fontSize:
-                                                                                10.sp,
-                                                                            color: ColorResources.color717789)),
-                                                                  ],
-                                                                ),
-                                                              );
-                                                            }),
-                                                          ),
-                                                        )
-                                                ],
-                                              ),
-                                            ),
-                                          );
-                                        });
-                                      },
+                                    showCommentsModalSimple(
+                                      context,
+                                      eventData.eventsData!.results[index].id
+                                          .toString(),
                                     );
+
+                                    // final commentList = eventData
+                                    //     .eventCommentList
+                                    //     .where((element) =>
+                                    //         element.eventId.toString() ==
+                                    //         eventData
+                                    //             .eventsData!.results[index].id
+                                    //             .toString())
+                                    //     .toList();
+
+                                    // print(
+                                    //     'comment list ${commentList.length}   ${eventData.eventsData!.results[index].id}');
+
+                                    //     showModalBottomSheet(
+                                    //       context: context,
+                                    //       shape: RoundedRectangleBorder(
+                                    //         borderRadius: BorderRadius.vertical(
+                                    //             top: Radius.circular(20.r)),
+                                    //       ),
+                                    //       builder: (ctx) {
+                                    //         return GetBuilder<EventController>(
+                                    //             builder: (eventCommentData) {
+                                    //           return Cn(
+                                    //             bottomSheet: Container(
+                                    //               color: Colors.white,
+                                    //               child: Padding(
+                                    //                 padding:
+                                    //                     const EdgeInsets.symmetric(
+                                    //                         horizontal: 12,
+                                    //                         vertical: 12),
+                                    //                 child: TextFormField(
+                                    //                   // controller: controller
+                                    //                   //     .commentController,
+                                    //                   controller: eventController
+                                    //                       .commentController,
+                                    //                   decoration: InputDecoration(
+                                    //                     border:
+                                    //                         const OutlineInputBorder(),
+                                    //                     suffixIcon: IconButton(
+                                    //                         onPressed: () async {
+                                    //                           if (eventController
+                                    //                               .commentController
+                                    //                               .text
+                                    //                               .isNotEmpty) {
+                                    //                             await eventController
+                                    //                                 .addEventComment(
+                                    //                               context: context,
+                                    //                               message:
+                                    //                                   eventController
+                                    //                                       .commentController
+                                    //                                       .text,
+                                    //                               eventId: eventData
+                                    //                                   .eventsData!
+                                    //                                   .results[
+                                    //                                       index]
+                                    //                                   .id
+                                    //                                   .toString(),
+                                    //                             );
+                                    //                           } else {
+                                    //                             ScaffoldMessenger
+                                    //                                     .of(context)
+                                    //                                 .showSnackBar(
+                                    //                               const SnackBar(
+                                    //                                 content: Text(
+                                    //                                     'Please enter a comment'),
+                                    //                               ),
+                                    //                             );
+                                    //                           }
+                                    //                         },
+                                    //                         icon: const Icon(
+                                    //                             Icons.send)),
+                                    //                     hintText: 'Add a comment',
+                                    //                     hintStyle: TextStyle(
+                                    //                         fontSize: 12.sp,
+                                    //                         color: ColorResources
+                                    //                             .color717789),
+                                    //                   ),
+                                    //                   onFieldSubmitted:
+                                    //                       (value) async {
+                                    //                     // controller.update();
+                                    //                   },
+                                    //                 ),
+                                    //               ),
+                                    //             ),
+                                    //             child: Container(
+                                    //               height: 500.h,
+                                    //               width: Get.width,
+                                    //               decoration: BoxDecoration(
+                                    //                 color:
+                                    //                     ColorResources.colorWhite,
+                                    //                 borderRadius: BorderRadius.only(
+                                    //                   topLeft:
+                                    //                       Radius.circular(20.r),
+                                    //                   topRight:
+                                    //                       Radius.circular(20.r),
+                                    //                 ),
+                                    //               ),
+                                    //               child: Column(
+                                    //                 children: [
+                                    //                   SizedBox(height: 10.h),
+                                    //                   Text(
+                                    //                     'Comments',
+                                    //                     style: TextStyle(
+                                    //                         fontSize: 16.sp,
+                                    //                         fontWeight:
+                                    //                             FontWeight.w500),
+                                    //                   ),
+                                    //                   SizedBox(height: 10.h),
+                                    //                   const Divider(),
+                                    //                   SizedBox(height: 10.h),
+                                    //                   eventCommentData
+                                    //                               .eventCommentList
+                                    //                               ?.results
+                                    //                               .isEmpty ??
+                                    //                           true
+                                    //                       ? Center(
+                                    //                           child: Text(
+                                    //                             '${eventCommentData.eventCommentList?.results.length} Comments',
+                                    //                             style: TextStyle(
+                                    //                                 fontSize: 12.sp,
+                                    //                                 color: ColorResources
+                                    //                                     .color717789),
+                                    //                           ),
+                                    //                         )
+                                    //                       : SingleChildScrollView(
+                                    //                           child: Column(
+                                    //                             crossAxisAlignment:
+                                    //                                 CrossAxisAlignment
+                                    //                                     .start,
+                                    //                             children: List.generate(
+                                    //                                 eventCommentData
+                                    //                                         .eventCommentList
+                                    //                                         ?.results
+                                    //                                         .length ??
+                                    //                                     0, (index) {
+                                    //                               return Container(
+                                    //                                 width:
+                                    //                                     Get.width,
+                                    //                                 padding:
+                                    //                                     EdgeInsets
+                                    //                                         .all(10
+                                    //                                             .w),
+                                    //                                 margin: EdgeInsets
+                                    //                                     .only(
+                                    //                                         left: 10
+                                    //                                             .w,
+                                    //                                         right: 10
+                                    //                                             .w,
+                                    //                                         bottom:
+                                    //                                             10.h),
+                                    //                                 decoration: BoxDecoration(
+                                    //                                     color: ColorResources
+                                    //                                         .colorWhite,
+                                    //                                     borderRadius:
+                                    //                                         BorderRadius.circular(10
+                                    //                                             .r),
+                                    //                                     border: Border.all(
+                                    //                                         color: ColorResources
+                                    //                                             .color670C38
+                                    //                                             .withOpacity(0.3))),
+                                    //                                 child: Column(
+                                    //                                   crossAxisAlignment:
+                                    //                                       CrossAxisAlignment
+                                    //                                           .start,
+                                    //                                   children: [
+                                    //                                     Text(
+                                    //                                         eventCommentData.eventCommentList?.results[index].name ??
+                                    //                                             '',
+                                    //                                         style: TextStyle(
+                                    //                                             fontSize:
+                                    //                                                 14.sp,
+                                    //                                             fontWeight: FontWeight.bold)),
+                                    //                                     SizedBox(
+                                    //                                         height:
+                                    //                                             5.h),
+                                    //                                     Text(
+                                    //                                         '${eventCommentData.eventCommentList?.results[index].message.toString()}',
+                                    //                                         style: TextStyle(
+                                    //                                             fontSize:
+                                    //                                                 12.sp)),
+                                    //                                     SizedBox(
+                                    //                                         height:
+                                    //                                             5.h),
+                                    //                                     Text(
+                                    //                                         DateFormat().format(eventCommentData.eventCommentList?.results[index].createdAt ??
+                                    //                                             DateTime
+                                    //                                                 .now()),
+                                    //                                         style: TextStyle(
+                                    //                                             fontSize:
+                                    //                                                 10.sp,
+                                    //                                             color: ColorResources.color717789)),
+                                    //                                   ],
+                                    //                                 ),
+                                    //                               );
+                                    //                             }),
+                                    //                           ),
+                                    //                         )
+                                    //                 ],
+                                    //               ),
+                                    //             ),
+                                    //           );
+                                    //         });
+                                    //       },
+                                    //     );
                                   },
                                   icon: const Icon(
                                     Icons.comment_outlined,
                                     color: ColorResources.color670C38,
                                   ),
-                                ),
+                                ), // Share Button
                                 IconButton(
                                     onPressed: () {
                                       final String url =
-                                          'https://finq.dishasoft.com/events/${eventData.eventsData!.news[index].id}/eventspost';
+                                          '${HttpUrls.baseUrl}${eventData.eventsData!.results[index].id}/eventspost';
                                       final String title = eventData
-                                          .eventsData!.news[index].title;
+                                          .eventsData!.results[index].title;
 
                                       Share.share(
                                         Uri.encodeFull(url),
@@ -456,7 +469,7 @@ class _EventScreenState extends State<EventScreen> {
                                                         eventController.eventRegister(
                                                             eventId: eventData
                                                                 .eventsData!
-                                                                .news[index]
+                                                                .results[index]
                                                                 .id
                                                                 .toString(),
                                                             context: context,

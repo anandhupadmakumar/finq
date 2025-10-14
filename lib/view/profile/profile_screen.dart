@@ -38,15 +38,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
           child: GetBuilder<ProfileController>(builder: (profileData) {
             if (profileData.profileData != null) {
               profileData.firstNameController.text =
-                  profileData.profileData!.profile.firstname;
+                  profileData.profileData!.firstname;
               profileData.lastNameController.text =
-                  profileData.profileData!.profile.lastname;
-              profileData.emailController.text =
-                  profileData.profileData!.profile.email;
+                  profileData.profileData!.lastname;
+              profileData.emailController.text = profileData.profileData!.email;
               profileData.mobileNumberController.text =
-                  profileData.profileData!.profile.qphone1;
-              profileData.qatarIdController.text =
-                  profileData.profileData!.profile.qid;
+                  profileData.profileData!.qphone1;
+              profileData.qatarIdController.text = profileData.profileData!.qid;
             }
 
             return profileData.profileData != null
@@ -79,7 +77,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 radius: 50.r,
                                 backgroundColor: ColorResources.color670C38,
                                 backgroundImage: NetworkImage(
-                                  '${HttpUrls.imageBaseUrl}${profileData.profileData!.profile.photo}',
+                                  '${HttpUrls.baseUrl}${profileData.profileData!.image}',
                                 ),
                               ),
                               SizedBox(
@@ -87,7 +85,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               ),
 
                               Text(
-                                '${profileData.profileData!.profile.firstname} ${profileData.profileData!.profile.lastname}',
+                                '${profileData.profileData!.firstname} ${profileData.profileData!.lastname}',
                                 style: TextStyle(
                                     color: ColorResources.color670C38,
                                     fontSize: 16.sp,
@@ -98,7 +96,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               ),
 
                               Text(
-                                profileData.profileData!.profile.email,
+                                profileData.profileData!.email,
                                 style: TextStyle(
                                     color: ColorResources.color670C38,
                                     fontSize: 14.sp,
@@ -108,7 +106,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 height: 10.h,
                               ),
                               Text(
-                                profileData.profileData!.profile.qid,
+                                profileData.profileData!.qid,
                                 style: TextStyle(
                                     color: ColorResources.color670C38,
                                     fontSize: 14.sp,
@@ -118,7 +116,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 height: 10.h,
                               ),
                               Text(
-                                profileData.profileData!.profile.qphone1,
+                                profileData.profileData!.qphone1,
                                 style: TextStyle(
                                     color: ColorResources.color670C38,
                                     fontSize: 14.sp,

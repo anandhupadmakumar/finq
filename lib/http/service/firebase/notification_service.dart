@@ -147,7 +147,7 @@ class NotificationService {
 
               break;
             case 'offers':
-              Get.to(() => OfferScreen());
+              Get.to(() => const OfferScreen());
 
               break;
             case 'blog':

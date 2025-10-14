@@ -64,30 +64,21 @@ class LoginController extends GetxController {
         'password': passwordController.text,
       };
 
-      final response = await Dio().post(
-        HttpUrls.baseUrl + HttpUrls.login,
-        data: jsonEncode(queryParameters),
-        options: Options(
-          headers: {
-            'Content-Type': 'application/json',
-          },
-        ),
-      );
-
-      // await httpService.postRequest(HttpUrls.login, queryParameters);
+      final response =
+          await httpService.postRequest(HttpUrls.login, queryParameters);
       print('Response Data: ${response.data}');
 
       if (response.statusCode == 200) {
         // ✅ Successful login
         loginData = LoginModal.fromJson(response.data);
-        print('API Token: ${loginData?.user.apiToken}');
+        print('API Token: ${loginData?.token}');
 
         if (loginData != null) {
-          preferences.setString('finq_user_id', loginData!.user.id);
-          preferences.setString('finq_api_token', loginData!.user.apiToken);
+          preferences.setString('finq_user_id', loginData!.user.id.toString());
+          preferences.setString('finq_api_token', loginData!.token);
           preferences.setString(
             'finq_user_name',
-            '${loginData?.user.firstname} ${loginData!.user.lastname}',
+            '${loginData?.user.firstName} ${loginData!.user.lastName}',
           );
         }
 
@@ -111,7 +102,7 @@ class LoginController extends GetxController {
 
           if (responseData is Map<String, dynamic>) {
             // ✅ Directly use map
-            errorMessage = responseData['error'] ?? 'An error occurred';
+            errorMessage = responseData['detail'] ?? 'An error occurred';
           } else {
             // ✅ If it's raw String, decode it
             try {

@@ -11,6 +11,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../http/service/firebase/notification_service.dart';
 import '../../http/service/http_request.dart';
+import '../../model/gallery/gallery_modal.dart';
 import '../../model/home/dashboard_modal.dart';
 import '../../view/contact_us/contact_us_screen.dart';
 import '../../view/home/home_screen.dart';
@@ -21,9 +22,10 @@ class HomeController extends GetxController {
   final HttpService httpService = HttpService();
   final ScrollController homeScrollController = ScrollController();
   RxBool isCollapsed = false.obs;
-  DashBoardModal? dashboardData;
+  DashboardModel? dashboardData;
   RxInt? maxLinValue = 4.obs;
   List maxLineValues = [];
+  GalleryModal? galleryData;
   final GlobalKey<FormState> resetFormKey = GlobalKey<FormState>();
   final FocusNode oldPasswordFocusNode = FocusNode();
   final FocusNode newPasswordFocusNode = FocusNode();
@@ -52,6 +54,52 @@ class HomeController extends GetxController {
   //   ),
   // );
 
+  galleryImages(context) async {
+    try {
+      final queryParameters = {
+        'api_token': '',
+      };
+      print(queryParameters);
+
+      final response =
+          await httpService.getRequest(HttpUrls.galleryImages, queryParameters);
+      // print(response.data);
+
+      if (response.statusCode == 200) {
+        galleryData = GalleryModal.fromJson(response.data);
+
+        // print('dashboard data ${ jsonEncode(response.data) }');
+      }
+    } catch (e) {
+      if (e is DioException) {
+        String errorMessage = 'An error occurred';
+        if (e.response != null && e.response?.data != null) {
+          try {
+            final Map<String, dynamic> responseData =
+                jsonDecode(e.response?.data.toString() ?? '');
+            errorMessage = responseData['Message'] ?? 'An error occurred';
+          } catch (jsonError) {
+            // errorMessage = e.response?.data['Message'] ?? '';
+          }
+        } else {
+          errorMessage = jsonDecode(e.message ?? '')['Message'];
+        }
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Error: $errorMessage'),
+          ),
+        );
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Error: $e'),
+          ),
+        );
+      }
+    }
+    update();
+  }
+
   dashBoardApi(context) async {
     final SharedPreferences preferences = await SharedPreferences.getInstance();
 
@@ -66,19 +114,20 @@ class HomeController extends GetxController {
       print(queryParameters);
 
       final response =
-          await httpService.postRequest(HttpUrls.dashboard, queryParameters);
+          await httpService.getRequest(HttpUrls.dashboard, queryParameters);
       // print(response.data);
 
       if (response.statusCode == 200) {
         // print('dashboard data ${ jsonEncode(response.data) }');
 
-        dashboardData = DashBoardModal.fromJson(response.data);
+        dashboardData = DashboardModel.fromJson(response.data);
         if (dashboardData != null) {
-          maxLineValues =
-              List.generate(dashboardData!.news.length, (index) => 4);
+          maxLineValues = List.generate(
+              dashboardData!.dashboardData.recentNews.length, (index) => 4);
         }
 
-        print('dashboard modal data ${dashboardData!.news[0].contant}');
+        print(
+            'dashboard modal data ${dashboardData!.dashboardData.recentNews[0].description}');
         userName = preferences.getString('finq_user_name') ?? '';
         // cancelLoader();
       }
@@ -121,19 +170,25 @@ class HomeController extends GetxController {
     final userId = preferences.getString('finq_user_id') ?? '0';
     try {
       final queryParameters = {
-        'api_token': userApiToken,
-        'user_id': userId,
         'old_password': oldPasswordController.text,
         'new_password': newPasswordController.text,
-        'new_password_confirmation': confirmPasswordController.text,
+        'confirm_password': confirmPasswordController.text,
       };
       print(queryParameters);
 
       final response = await httpService.postRequest(
           HttpUrls.resetPassword, queryParameters);
 
-      if (response.statusCode == 200) {
+      if (response.statusCode == 200 || response.statusCode == 201) {
         Get.back();
+
+        Get.snackbar(
+          'Success',
+          'Password changed successfully',
+          snackPosition: SnackPosition.BOTTOM,
+        );
+       preferences.clear();
+          Get.offAll(LoginScreen());
         print('logout data ${response.data}');
       }
     } catch (e) {

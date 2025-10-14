@@ -10,14 +10,19 @@ import '../../http/service/http_urls.dart';
 import '../../model/contact/contact_modal.dart';
 
 class ContactUsController extends GetxController {
+  final nameController = TextEditingController();
+  final emailController = TextEditingController();
+  final phoneController = TextEditingController();
+  final subjectController = TextEditingController();
+  final messageController = TextEditingController();
 
+  // store fetched contact details
 
-
-final HttpService httpService = HttpService();
+  final HttpService httpService = HttpService();
 
   ContactModal? contactData;
 
-  contactApi(context) async {
+  contactApi(context, GlobalKey<FormState> formkey) async {
     final SharedPreferences preferences = await SharedPreferences.getInstance();
 
     final userApiToken = preferences.getString('finq_api_token') ?? '';
@@ -25,20 +30,31 @@ final HttpService httpService = HttpService();
     final userId = preferences.getString('finq_user_id') ?? '0';
     try {
       final queryParameters = {
-        'api_token': userApiToken,
-        'user_id': userId,
+        "name": nameController.text,
+        "email": emailController.text,
+        "phone": phoneController.text,
+        "subject": subjectController.text,
+        "message": messageController.text,
       };
       print(queryParameters);
 
       final response =
           await httpService.postRequest(HttpUrls.contact, queryParameters);
-      
 
-      if (response.statusCode == 200) {
-        print('team data ${response.data}');
+      if (response.statusCode == 200 || response.statusCode == 201) {
+        print('contact us response ${response.data}');
 
-        contactData = ContactModal.fromJson(response.data);
-       
+        nameController.clear();
+        emailController.clear();
+        phoneController.clear();
+        subjectController.clear();
+        messageController.clear();
+        formkey.currentState?.reset();
+
+        Get.snackbar("Success", "Your message has been sent successfully!",
+            snackPosition: SnackPosition.BOTTOM,
+            backgroundColor: Colors.green,
+            colorText: Colors.white);
       }
     } catch (e) {
       if (e is DioException) {
@@ -70,9 +86,4 @@ final HttpService httpService = HttpService();
 
     update();
   }
-
-
-
-
-
 }

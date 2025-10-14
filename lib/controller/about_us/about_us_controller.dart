@@ -10,15 +10,15 @@ import '../../model/about_us/about_modal.dart';
 
 class AboutUsController extends GetxController {
   final HttpService httpService = HttpService();
-  AboutModal? aboutUsData;
+  AboutUsModel? aboutUsData;
   aboutApi(context) async {
     try {
-      final response = await httpService.postRequest(HttpUrls.about, {});
+      final response = await httpService.getRequest(HttpUrls.about, {});
 
       if (response.statusCode == 200) {
         print('about data ${jsonEncode(response.data)}');
 
-        aboutUsData = AboutModal.fromJson(response.data);
+        aboutUsData = AboutUsModel.fromJson(response.data);
       }
     } catch (e) {
       if (e is DioException) {

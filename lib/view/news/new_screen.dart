@@ -40,7 +40,7 @@ class _NewsScreenState extends State<NewsScreen> {
           return eventData.newsData != null
               ? Column(
                   children: List.generate(
-                  eventData.newsData!.news.length,
+                  eventData.newsData!.results.length,
                   (index) => Container(
                     margin:
                         EdgeInsets.symmetric(horizontal: 15.w, vertical: 20.w),
@@ -61,8 +61,7 @@ class _NewsScreenState extends State<NewsScreen> {
                     child: Column(
                       children: [
                         customCachedImageNetwork(
-                          imgUrl:
-                              '${HttpUrls.newsImageBaseUrl}${eventData.newsData!.news[index].image}',
+                          imgUrl: eventData.newsData!.results[index].image,
                           height: 300.h,
                           width: Get.width,
                           borderRadius: 15.r,
@@ -71,7 +70,7 @@ class _NewsScreenState extends State<NewsScreen> {
                           height: 15.h,
                         ),
                         Text(
-                          eventData.newsData!.news[index].title,
+                          eventData.newsData!.results[index].title,
                           style: TextStyle(
                               fontSize: 16.sp, fontWeight: FontWeight.w500),
                         ),
@@ -79,7 +78,7 @@ class _NewsScreenState extends State<NewsScreen> {
                           height: 15.h,
                         ),
                         HtmlWidget(
-                          eventData.newsData!.news[index].contant,
+                          eventData.newsData!.results[index].description,
                           customStylesBuilder: (element) {
                             if (element.localName == 'p') {
                               return {

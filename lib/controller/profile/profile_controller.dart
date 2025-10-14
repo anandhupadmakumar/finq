@@ -46,7 +46,7 @@ class ProfileController extends GetxController {
       print(queryParameters);
 
       final response =
-          await httpService.postRequest(HttpUrls.profile, queryParameters);
+          await httpService.getRequest(HttpUrls.profile, queryParameters);
 
       if (response.statusCode == 200) {
         print('team data ${response.data}');

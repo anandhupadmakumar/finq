@@ -43,7 +43,7 @@ class _QuickLinkScreenState extends State<QuickLinkScreen> {
                           spaceBetweenItem: 15.w,
                           toggleType: ToggleType.expandOnlyCurrent,
                           children: List.generate(
-                              linkData.quickLinkData!.link.length,
+                              linkData.quickLinkData!.results.length,
                               (index) => ExpansionTileItem(
                                     isHasBottomBorder: true,
                                     isHasLeftBorder: true,
@@ -62,7 +62,8 @@ class _QuickLinkScreenState extends State<QuickLinkScreen> {
                                         ColorResources.colornew,
                                     backgroundColor: ColorResources.colornew,
                                     title: Text(
-                                      linkData.quickLinkData!.link[index].title,
+                                      linkData
+                                          .quickLinkData!.results[index].title,
                                     ),
                                     children: [
                                       Container(
@@ -71,7 +72,7 @@ class _QuickLinkScreenState extends State<QuickLinkScreen> {
                                             children: [
                                               Text(
                                                 linkData.quickLinkData!
-                                                    .link[index].contant,
+                                                    .results[index].content,
                                                 style: TextStyle(
                                                     fontSize: 14.sp,
                                                     color: ColorResources
@@ -80,11 +81,14 @@ class _QuickLinkScreenState extends State<QuickLinkScreen> {
                                               TextButton(
                                                 onPressed: () async {
                                                   await launchUrl(Uri.parse(
-                                                      'https://${linkData.quickLinkData!.link[index].link}'));
+                                                      linkData
+                                                          .quickLinkData!
+                                                          .results[index]
+                                                          .link));
                                                 },
                                                 child: Text(
                                                   linkData.quickLinkData!
-                                                      .link[index].link,
+                                                      .results[index].link,
                                                   style: TextStyle(
                                                       color: ColorResources
                                                           .colorBlue,

@@ -22,10 +22,12 @@ class SectionOne extends StatelessWidget {
           scrollDirection: Axis.horizontal,
           children: List.generate(homeData.length, (index) {
             return HomeGridContainer(
-                index: index,
-                onTap: homeData[index]['function'],
-                containerTitle: homeData[index]['title'],
-                imgIcon: homeData[index]['icon']);
+              index: index,
+              onTap: homeData[index]['function'],
+              containerTitle: homeData[index]['title'],
+              imgIcon: homeData[index]['icon'],
+              
+            );
           }),
         ),
       ),

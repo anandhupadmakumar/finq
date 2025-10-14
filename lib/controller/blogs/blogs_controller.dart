@@ -28,7 +28,7 @@ class BlogsController extends GetxController {
       print(queryParameters);
 
       final response =
-          await httpService.postRequest(HttpUrls.blogs, queryParameters);
+          await httpService.getRequest(HttpUrls.blogs, queryParameters);
 
       if (response.statusCode == 200) {
         print('team data ${jsonEncode(response.data)}');

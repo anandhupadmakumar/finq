@@ -21,24 +21,86 @@ class HttpService {
     final String url = HttpUrls.baseUrl + endUrl;
     print('URL: $url');
     print('Request Body: $body');
+
+    final headers = {
+      'Content-Type': 'application/json',
+    };
+    if (userApiToken.isNotEmpty) {
+      headers['Authorization'] = 'Bearer $userApiToken';
+    }
     try {
       final response = await _dio.post(
         url,
-        queryParameters: body,
+        // queryParameters: body,
         data: jsonEncode(body),
         options: dio.Options(
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization':
-                'Bearer $userApiToken', // Replace with your actual token if needed
-          },
+          headers: headers,
         ),
       );
+
+      if (userApiToken.isNotEmpty) {
+        headers['Authorization'] = 'Bearer $userApiToken';
+      }
+      print('Response Status: ${response.statusCode}');
+      print('Response Data: ${response.data}');
 
       return response;
     } catch (e) {
       if (e is dio.DioException) {
-        if (e.response?.statusCode == 500) {
+        if (e.response?.statusCode == 401 &&
+            e.response?.data['detail'] == 'Invalid token.') {
+          preferences.clear();
+          Get.offAll(LoginScreen());
+        }
+        print('DioExceptiona: ${e.response?.data['detail']}');
+        print('DioExceptionb: ${e.message}');
+        print('DioExceptionc: ${e.requestOptions}');
+        print('DioExceptiond: ${e.response?.statusCode}');
+      } else {
+        print('Error: $e');
+      }
+      rethrow;
+    } finally {
+      cancelLoader();
+    }
+  }
+
+  Future<dio.Response> getRequest(
+      String endUrl, Map<String, dynamic> body) async {
+    showLoader();
+    SharedPreferences preferences = await SharedPreferences.getInstance();
+    final userApiToken = preferences.getString('finq_api_token') ?? '';
+    final String url = HttpUrls.baseUrl + endUrl;
+    print('URL: $url');
+    print('Request Body: $body');
+
+    final headers = {
+      'Content-Type': 'application/json',
+    };
+    if (userApiToken.isNotEmpty) {
+      headers['Authorization'] = 'Bearer $userApiToken';
+    }
+    try {
+      final response = await _dio.get(
+        url,
+        // queryParameters: body,
+        // data: jsonEncode(body),
+        options: dio.Options(
+          headers: headers,
+        ),
+      );
+
+      if (userApiToken.isNotEmpty) {
+        headers['Authorization'] = 'Bearer $userApiToken';
+      }
+      print('Response Status: ${response.statusCode}');
+      print('Response Data: ${response.data}');
+
+      return response;
+    } catch (e) {
+      if (e is dio.DioException) {
+        if (e.response?.statusCode == 401 &&
+            e.response?.data['detail'] == 'Invalid token.') {
           preferences.clear();
           Get.offAll(LoginScreen());
         }

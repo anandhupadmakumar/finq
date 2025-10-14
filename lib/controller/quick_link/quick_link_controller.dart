@@ -10,8 +10,7 @@ import '../../http/service/http_request.dart';
 import '../../http/service/http_urls.dart';
 
 class QuickLinkController extends GetxController {
-
- final HttpService httpService = HttpService();
+  final HttpService httpService = HttpService();
 
   QuickLinkModal? quickLinkData;
 
@@ -29,14 +28,12 @@ class QuickLinkController extends GetxController {
       print(queryParameters);
 
       final response =
-          await httpService.postRequest(HttpUrls.link, queryParameters);
-      
+          await httpService.getRequest(HttpUrls.link, queryParameters);
 
-      if (response.statusCode == 200) {
+      if (response.statusCode == 200 || response.statusCode == 201) {
         print('team data ${response.data}');
 
         quickLinkData = QuickLinkModal.fromJson(response.data);
-       
       }
     } catch (e) {
       if (e is DioException) {
@@ -68,7 +65,4 @@ class QuickLinkController extends GetxController {
 
     update();
   }
-
-
-
 }

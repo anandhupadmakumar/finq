@@ -21,19 +21,16 @@ List<Map<String, dynamic>> homeData = [
     'title': 'Events',
     'icon': Icons.event,
     'function': () {
-      Get.to(() => const EventScreen());
+      Get.to(() => EventScreen());
     }
   },
   {
     'title': 'Offers',
     'icon': Icons.local_offer_sharp,
     'function': () {
-      if (profileController.profileData!.profile.status == '1') {
+     
         Get.to(() => OfferScreen());
-      } else {
-        ScaffoldMessenger.of(Get.context!).showSnackBar(const SnackBar(
-            content: Text('you are not eligible to view the offers ')));
-      }
+    
     }
   },
   {

@@ -11,64 +11,72 @@ String newsLetterModalToJson(NewsLetterModal data) =>
     json.encode(data.toJson());
 
 class NewsLetterModal {
-  List<Newsletter> newsletter;
+  int count;
+  dynamic next;
+  dynamic previous;
+  List<Result> results;
 
   NewsLetterModal({
-    required this.newsletter,
+    required this.count,
+    required this.next,
+    required this.previous,
+    required this.results,
   });
 
   factory NewsLetterModal.fromJson(Map<String, dynamic> json) =>
       NewsLetterModal(
-        newsletter: List<Newsletter>.from(
-            json["Newsletter"].map((x) => Newsletter.fromJson(x))),
+        count: json["count"],
+        next: json["next"],
+        previous: json["previous"],
+        results:
+            List<Result>.from(json["results"].map((x) => Result.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
-        "Newsletter": List<dynamic>.from(newsletter.map((x) => x.toJson())),
+        "count": count,
+        "next": next,
+        "previous": previous,
+        "results": List<dynamic>.from(results.map((x) => x.toJson())),
       };
 }
 
-class Newsletter {
-  String id;
+class Result {
+  int id;
   String title;
-  DateTime newsDate;
+  String newsImage;
   String newsPdf;
-  String image;
   String status;
+  DateTime date;
   DateTime createdAt;
-  DateTime updatedAt;
 
-  Newsletter({
+  Result({
     required this.id,
     required this.title,
-    required this.newsDate,
+    required this.newsImage,
     required this.newsPdf,
-    required this.image,
     required this.status,
+    required this.date,
     required this.createdAt,
-    required this.updatedAt,
   });
 
-  factory Newsletter.fromJson(Map<String, dynamic> json) => Newsletter(
-        id: json["id"].toString(),
+  factory Result.fromJson(Map<String, dynamic> json) => Result(
+        id: json["id"],
         title: json["title"],
-        newsDate: DateTime.parse(json["news_date"]),
+        newsImage: json["news_image"],
         newsPdf: json["news_pdf"],
-        image: json["image"],
         status: json["status"],
+        date: DateTime.parse(json["date"]),
         createdAt: DateTime.parse(json["created_at"]),
-        updatedAt: DateTime.parse(json["updated_at"]),
       );
 
   Map<String, dynamic> toJson() => {
         "id": id,
         "title": title,
-        "news_date":
-            "${newsDate.year.toString().padLeft(4, '0')}-${newsDate.month.toString().padLeft(2, '0')}-${newsDate.day.toString().padLeft(2, '0')}",
+        "news_image": newsImage,
         "news_pdf": newsPdf,
-        "image": image,
         "status": status,
+        "date":
+            "${date.year.toString().padLeft(4, '0')}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}",
         "created_at": createdAt.toIso8601String(),
-        "updated_at": updatedAt.toIso8601String(),
       };
 }

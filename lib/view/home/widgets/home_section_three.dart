@@ -36,11 +36,11 @@ class HomeSectionThree extends StatelessWidget {
                 return Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: List.generate(
-                    homeData.dashboardData!.news.length,
+                    homeData.dashboardData!.dashboardData.recentNews.length,
                     (index) => InkWell(
                       onTap: () {
                         Get.to(() => NewsDetailsScreen(
-                              newsDAta: homeData.dashboardData!.news[index],
+                              newsDAta: homeData.dashboardData!.dashboardData.recentNews[index],
                             ));
                       },
                       child: Container(
@@ -64,7 +64,7 @@ class HomeSectionThree extends StatelessWidget {
                           children: [
                             customCachedImageNetwork(
                               imgUrl:
-                                  '${HttpUrls.newsImageBaseUrl}${homeData.dashboardData!.news[index].image}',
+                                  '${HttpUrls.baseUrl}${homeData.dashboardData!.dashboardData.recentNews[index].image}',
                               height: 200.h,
                               width: Get.width,
                               borderRadius: 20.r,
@@ -105,8 +105,7 @@ class HomeSectionThree extends StatelessWidget {
                                     width: 10.w,
                                   ),
                                   Text(
-                                      homeData.dashboardData!.news[index]
-                                          .categoryName,
+                                      homeData.dashboardData!.dashboardData.recentNews[index].title,
                                       style: TextStyle(
                                           color: ColorResources.color670C38,
                                           fontSize: 14.sp,
@@ -123,7 +122,7 @@ class HomeSectionThree extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    homeData.dashboardData!.news[index].title,
+                                    homeData.dashboardData!.dashboardData.recentNews[index].title,
                                     overflow:
                                         homeController.maxLineValues[index] !=
                                                 null
@@ -148,8 +147,8 @@ class HomeSectionThree extends StatelessWidget {
                                       physics:
                                           const NeverScrollableScrollPhysics(),
                                       child: HtmlWidget(
-                                        homeData
-                                            .dashboardData!.news[index].contant,
+                                        homeData.dashboardData!.dashboardData.recentNews[index]
+                                            .description,
                                         customStylesBuilder: (element) {
                                           if (element.localName == 'p') {
                                             return {
@@ -220,7 +219,7 @@ class HomeSectionThree extends StatelessWidget {
                                     onTap: () {
                                       Get.to(() => NewsDetailsScreen(
                                             newsDAta: homeData
-                                                .dashboardData!.news[index],
+                                                .dashboardData!.dashboardData.recentNews[index],
                                           ));
                                       // if (homeController.maxLineValues[index] !=
                                       //         null &&

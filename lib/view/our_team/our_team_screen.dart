@@ -51,7 +51,7 @@ class _OurTeamScreenState extends State<OurTeamScreen> {
                       spacing: 20.w,
                       runSpacing: 20.w,
                       children: List.generate(
-                        teamData.teamsData!.presidents.length,
+                        teamData.teamsData!.data.allLeaders.length,
                         (index) {
                           return Container(
                             // height: 500,
@@ -75,7 +75,7 @@ class _OurTeamScreenState extends State<OurTeamScreen> {
 
                                 customCachedImageNetwork(
                                     imgUrl:
-                                        '${HttpUrls.newsImageBaseUrl}${teamData.teamsData!.presidents[index].image}',
+                                        '${HttpUrls.baseUrl}${teamData.teamsData!.data.allLeaders[index].image}',
                                     height: 100.h,
                                     width: 160.w,
                                     boxFit: BoxFit.contain,
@@ -87,20 +87,22 @@ class _OurTeamScreenState extends State<OurTeamScreen> {
                                 //       image: DecorationImage(
                                 //           image: AssetImage('assets/bejoy.jpg'))),
                                 // ),
-                                Text(teamData.teamsData!.presidents[index].name,
+                                Text(
+                                    teamData.teamsData!.data.allLeaders[index]
+                                        .title,
                                     style: TextStyle(
                                         color: ColorResources.colorBlack,
                                         fontSize: 16.sp,
                                         fontWeight: FontWeight.w500)),
                                 Text(
-                                    teamData
-                                        .teamsData!.presidents[index].position,
+                                    teamData.teamsData!.data.allLeaders[index]
+                                        .position,
                                     style: TextStyle(
                                         color: ColorResources.colorBlack,
                                         fontSize: 14.sp,
                                         fontWeight: FontWeight.w400)),
                                 Text(
-                                  '${teamData.teamsData!.presidents[index].tentureStart.year} - ${teamData.teamsData!.presidents[index].tentureEnd.year}',
+                                  '${teamData.teamsData!.data.allLeaders[index].tentureStartDate.year} - ${teamData.teamsData!.data.allLeaders[index].tentureEndDate.year}',
                                   style: TextStyle(
                                       color: ColorResources.colorBlack,
                                       fontSize: 14.sp,
@@ -136,7 +138,7 @@ class _OurTeamScreenState extends State<OurTeamScreen> {
                       spacing: 20.w,
                       runSpacing: 20.w,
                       children: List.generate(
-                        teamData.teamsData!.founders.length,
+                        teamData.teamsData!.data.founders.length,
                         (index) => Container(
                           decoration: BoxDecoration(
                               color: ColorResources.colorWhite,
@@ -158,7 +160,7 @@ class _OurTeamScreenState extends State<OurTeamScreen> {
 
                               customCachedImageNetwork(
                                   imgUrl:
-                                      '${HttpUrls.newsImageBaseUrl}${teamData.teamsData!.founders[index].image}',
+                                      '${HttpUrls.baseUrl}${teamData.teamsData!.data.founders[index].image}',
                                   height: 100.h,
                                   width: 160.w,
                                   boxFit: BoxFit.contain,
@@ -170,7 +172,8 @@ class _OurTeamScreenState extends State<OurTeamScreen> {
                               //       image: DecorationImage(
                               //           image: AssetImage('assets/bejoy.jpg'))),
                               // ),
-                              Text(teamData.teamsData!.founders[index].name,
+                              Text(
+                                  teamData.teamsData!.data.founders[index].name,
                                   style: TextStyle(
                                       color: ColorResources.colorBlack,
                                       fontSize: 16.sp,
@@ -271,14 +274,14 @@ class _OurTeamScreenState extends State<OurTeamScreen> {
               return ourTeamData.teamsData != null
                   ? Column(
                       children: List.generate(
-                          ourTeamData.teamsData!.years.length,
+                          ourTeamData.teamsData!.data.yearWiseLeaders.length,
                           (index) => Container(
                                 margin: EdgeInsets.only(
                                     left: 15.w, right: 15.w, top: 15.h),
                                 child: customCachedImageNetwork(
                                     boxFit: BoxFit.contain,
                                     imgUrl:
-                                        '${HttpUrls.newsImageBaseUrl}${ourTeamData.teamsData!.years[index].image}',
+                                        '${HttpUrls.baseUrl}${ourTeamData.teamsData!.data.yearWiseLeaders[index].image}',
                                     height: 400.h,
                                     width: Get.width,
                                     borderRadius: 15.r),

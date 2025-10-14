@@ -16,9 +16,9 @@ class NewsLetterController extends GetxController {
 
   newsLetterApi(context) async {
     try {
-      final response = await httpService.postRequest(HttpUrls.newsLetter, {});
+      final response = await httpService.getRequest(HttpUrls.newsLetter, {});
 
-      if (response.statusCode == 200) {
+      if (response.statusCode == 200 || response.statusCode == 201) {
         print('team data ${response.data}');
 
         newsLetterData = NewsLetterModal.fromJson(response.data);

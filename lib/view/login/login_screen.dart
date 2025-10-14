@@ -109,27 +109,27 @@ class LoginScreen extends StatelessWidget {
               SizedBox(
                 height: 15.h,
               ),
-              InkWell(
-                onTap: () {
-                  Get.to(() => SignUpScreen());
-                },
-                child: RichText(
-                  text: TextSpan(children: [
-                    TextSpan(
-                        text: "don't have an account?",
-                        style: TextStyle(
-                            fontSize: 12.sp,
-                            color: ColorResources.color670C38,
-                            fontWeight: FontWeight.normal)),
-                    TextSpan(
-                        text: ' Sign Up',
-                        style: TextStyle(
-                            fontSize: 12.sp,
-                            color: ColorResources.colorBlue,
-                            fontWeight: FontWeight.bold))
-                  ]),
-                ),
-              )
+              // InkWell(
+              //   onTap: () {
+              //     Get.to(() => SignUpScreen());
+              //   },
+              //   child: RichText(
+              //     text: TextSpan(children: [
+              //       TextSpan(
+              //           text: "don't have an account?",
+              //           style: TextStyle(
+              //               fontSize: 12.sp,
+              //               color: ColorResources.color670C38,
+              //               fontWeight: FontWeight.normal)),
+              //       TextSpan(
+              //           text: ' Sign Up',
+              //           style: TextStyle(
+              //               fontSize: 12.sp,
+              //               color: ColorResources.colorBlue,
+              //               fontWeight: FontWeight.bold))
+              //     ]),
+              //   ),
+              // )
             ],
           ),
         ),

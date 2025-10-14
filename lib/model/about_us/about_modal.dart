@@ -1,66 +1,89 @@
-// To parse this JSON data, do
-//
-//     final aboutModal = aboutModalFromJson(jsonString);
-
 import 'dart:convert';
 
-AboutModal aboutModalFromJson(String str) =>
-    AboutModal.fromJson(json.decode(str));
+AboutUsModel aboutUsModelFromJson(String str) => AboutUsModel.fromJson(json.decode(str));
 
-String aboutModalToJson(AboutModal data) => json.encode(data.toJson());
+String aboutUsModelToJson(AboutUsModel data) => json.encode(data.toJson());
 
-class AboutModal {
-  List<About> about;
+class AboutUsModel {
+  bool success;
+  AboutData data;
 
-  AboutModal({
-    required this.about,
+  AboutUsModel({
+    required this.success,
+    required this.data,
   });
 
-  factory AboutModal.fromJson(Map<String, dynamic> json) => AboutModal(
-        about: List<About>.from(json["About"].map((x) => About.fromJson(x))),
+  factory AboutUsModel.fromJson(Map<String, dynamic> json) => AboutUsModel(
+        success: json["success"],
+        data: AboutData.fromJson(json["data"]),
       );
 
   Map<String, dynamic> toJson() => {
-        "About": List<dynamic>.from(about.map((x) => x.toJson())),
+        "success": success,
+        "data": data.toJson(),
       };
 }
 
-class About {
-  String id;
+class AboutData {
+  String title;
   String history;
   String vision;
   String mission;
-  String objective;
-  DateTime createdAt;
-  DateTime updatedAt;
+  List<String> objectives;
+  ContactInfo contactInfo;
 
-  About({
-    required this.id,
+  AboutData({
+    required this.title,
     required this.history,
     required this.vision,
     required this.mission,
-    required this.objective,
-    required this.createdAt,
-    required this.updatedAt,
+    required this.objectives,
+    required this.contactInfo,
   });
 
-  factory About.fromJson(Map<String, dynamic> json) => About(
-        id: json["id"].toString(),
+  factory AboutData.fromJson(Map<String, dynamic> json) => AboutData(
+        title: json["title"],
         history: json["history"],
         vision: json["vision"],
         mission: json["mission"],
-        objective: json["objective"],
-        createdAt: DateTime.parse(json["created_at"]),
-        updatedAt: DateTime.parse(json["updated_at"]),
+        objectives: List<String>.from(json["objectives"]),
+        contactInfo: ContactInfo.fromJson(json["contact_info"]),
       );
 
   Map<String, dynamic> toJson() => {
-        "id": id,
+        "title": title,
         "history": history,
         "vision": vision,
         "mission": mission,
-        "objective": objective,
-        "created_at": createdAt.toIso8601String(),
-        "updated_at": updatedAt.toIso8601String(),
+        "objectives": List<dynamic>.from(objectives.map((x) => x)),
+        "contact_info": contactInfo.toJson(),
+      };
+}
+
+class ContactInfo {
+  String email;
+  String website;
+  String address;
+  String established;
+
+  ContactInfo({
+    required this.email,
+    required this.website,
+    required this.address,
+    required this.established,
+  });
+
+  factory ContactInfo.fromJson(Map<String, dynamic> json) => ContactInfo(
+        email: json["email"],
+        website: json["website"],
+        address: json["address"],
+        established: json["established"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "email": email,
+        "website": website,
+        "address": address,
+        "established": established,
       };
 }

@@ -10,61 +10,66 @@ QuickLinkModal quickLinkModalFromJson(String str) =>
 String quickLinkModalToJson(QuickLinkModal data) => json.encode(data.toJson());
 
 class QuickLinkModal {
-  int status;
-  List<News> link;
+  int count;
+  dynamic next;
+  dynamic previous;
+  List<Result> results;
 
   QuickLinkModal({
-    required this.status,
-    required this.link,
+    required this.count,
+    required this.next,
+    required this.previous,
+    required this.results,
   });
 
   factory QuickLinkModal.fromJson(Map<String, dynamic> json) => QuickLinkModal(
-        status: json["status"],
-        link: List<News>.from(json["link"].map((x) => News.fromJson(x))),
+        count: json["count"],
+        next: json["next"],
+        previous: json["previous"],
+        results:
+            List<Result>.from(json["results"].map((x) => Result.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
-        "status": status,
-        "news": List<dynamic>.from(link.map((x) => x.toJson())),
+        "count": count,
+        "next": next,
+        "previous": previous,
+        "results": List<dynamic>.from(results.map((x) => x.toJson())),
       };
 }
 
-class News {
-  String id;
+class Result {
+  int id;
   String title;
-  String contant;
   String link;
+  String content;
   String status;
   DateTime createdAt;
-  DateTime updatedAt;
 
-  News({
+  Result({
     required this.id,
     required this.title,
-    required this.contant,
     required this.link,
+    required this.content,
     required this.status,
     required this.createdAt,
-    required this.updatedAt,
   });
 
-  factory News.fromJson(Map<String, dynamic> json) => News(
-        id: json["id"].toString(),
+  factory Result.fromJson(Map<String, dynamic> json) => Result(
+        id: json["id"],
         title: json["title"],
-        contant: json["contant"],
         link: json["link"],
+        content: json["content"],
         status: json["status"],
         createdAt: DateTime.parse(json["created_at"]),
-        updatedAt: DateTime.parse(json["updated_at"]),
       );
 
   Map<String, dynamic> toJson() => {
         "id": id,
         "title": title,
-        "contant": contant,
         "link": link,
+        "content": content,
         "status": status,
         "created_at": createdAt.toIso8601String(),
-        "updated_at": updatedAt.toIso8601String(),
       };
 }

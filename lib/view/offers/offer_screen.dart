@@ -37,7 +37,7 @@ class _OfferScreenState extends State<OfferScreen> {
                 return offerData.offerData != null
                     ? Column(
                         children: List.generate(
-                            offerData.offerData!.offers.length, (index) {
+                            offerData.offerData!.data.length, (index) {
                           return Container(
                             margin: EdgeInsets.only(top: 20.w),
 
@@ -45,12 +45,12 @@ class _OfferScreenState extends State<OfferScreen> {
                               children: [
                                 EventCard(
                                   imageUrl:
-                                      '${HttpUrls.newsImageBaseUrl}${offerData.offerData!.offers[index].image}',
+                                      '${HttpUrls.baseUrl}${offerData.offerData!.data[index].image}',
                                   startDate: DateTime.parse(offerData
-                                      .offerData!.offers[index].startDate
+                                      .offerData!.data[index].startDate
                                       .toString()),
                                   endDate: DateTime.parse(offerData
-                                      .offerData!.offers[index].endDate
+                                      .offerData!.data[index].endDate
                                       .toString()),
                                 )
                               ],

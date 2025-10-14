@@ -28,14 +28,12 @@ class OurTeamController extends GetxController {
       print(queryParameters);
 
       final response =
-          await httpService.postRequest(HttpUrls.teams, queryParameters);
-      
+          await httpService.getRequest(HttpUrls.teams, queryParameters);
 
       if (response.statusCode == 200) {
         print('team data ${response.data}');
 
         teamsData = TeamsModal.fromJson(response.data);
-       
       }
     } catch (e) {
       if (e is DioException) {

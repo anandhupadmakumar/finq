@@ -10,162 +10,172 @@ ProfileModal profileModalFromJson(String str) =>
 String profileModalToJson(ProfileModal data) => json.encode(data.toJson());
 
 class ProfileModal {
-  int status;
-  Profile profile;
-  String? image;
-
-  ProfileModal({
-    required this.status,
-    required this.profile,
-    required this.image,
-  });
-
-  factory ProfileModal.fromJson(Map<String, dynamic> json) => ProfileModal(
-        status: json["status"],
-        profile: Profile.fromJson(json["userData"]),
-        image: json["image"]?.toString(),
-      );
-
-  Map<String, dynamic> toJson() => {
-        "status": status,
-        "news": profile.toJson(),
-      };
-}
-
-class Profile {
-  String id;
-  String userId;
+  int id;
+  User user;
   String firstname;
   String lastname;
-  dynamic dob;
   String email;
   String gender;
+  DateTime dob;
   String bloodGrp;
-  String qid;
-  dynamic addressind;
+  String eduquali;
   String organisation;
   String workfacility;
-  String qphone1;
-  dynamic qphone2;
-  String qchpnum;
-  dynamic qchpexpry;
-  dynamic indiacontact;
-  String eduquali;
   String designation;
-  dynamic dojoin;
+  DateTime dojoin;
   String totalexp;
-  String interest;
-  dynamic regdate;
-  String photo;
-  String finqid;
-  dynamic status;
-  dynamic createdAt;
-  dynamic updatedAt;
+  String qphone1;
+  String qphone2;
+  String qid;
+  String qchpnum;
+  DateTime qchpexpry;
+  String addressInd;
+  String indiacontact;
+  String interests;
+  String image;
+  String memberId;
+  String status;
+  bool isApproved;
+  DateTime approvalDate;
+  DateTime createdAt;
+  DateTime expiredAt;
 
-  String idcardExpiry;
-
-  Profile({
+  ProfileModal({
     required this.id,
-    required this.userId,
+    required this.user,
     required this.firstname,
     required this.lastname,
-    required this.dob,
     required this.email,
     required this.gender,
+    required this.dob,
     required this.bloodGrp,
-    required this.qid,
-    required this.addressind,
+    required this.eduquali,
     required this.organisation,
     required this.workfacility,
-    required this.qphone1,
-    required this.qphone2,
-    required this.qchpnum,
-    required this.qchpexpry,
-    required this.indiacontact,
-    required this.eduquali,
     required this.designation,
     required this.dojoin,
     required this.totalexp,
-    required this.interest,
-    required this.regdate,
-    required this.photo,
-    required this.finqid,
+    required this.qphone1,
+    required this.qphone2,
+    required this.qid,
+    required this.qchpnum,
+    required this.qchpexpry,
+    required this.addressInd,
+    required this.indiacontact,
+    required this.interests,
+    required this.image,
+    required this.memberId,
     required this.status,
+    required this.isApproved,
+    required this.approvalDate,
     required this.createdAt,
-    required this.updatedAt,
-    required this.idcardExpiry,
+    required this.expiredAt,
   });
 
-  factory Profile.fromJson(Map<String, dynamic> json) => Profile(
-        id: json["id"]?.toString() ?? '',
-        userId: json["user_id"] ?? '',
-        firstname: json["firstname"] ?? '',
-        lastname: json["lastname"] ?? '',
-        dob: json["dob"] != null ? DateTime.tryParse(json["dob"]) : null,
-        email: json["email"] ?? '',
-        gender: json["gender"] ?? '',
-        bloodGrp: json["blood_grp"] ?? '',
-        qid: json["qid"] ?? '',
-        addressind: json["addressind"] ?? '',
-        organisation: json["organisation"] ?? '',
-        workfacility: json["workfacility"] ?? '',
-        qphone1: json["qphone1"] ?? '',
-        qphone2: json["qphone2"] ?? '',
-        qchpnum: json["qchpnum"] ?? '',
-        qchpexpry: json["qchpexpry"] != null
-            ? DateTime.tryParse(json["qchpexpry"])
-            : null,
-        indiacontact: json["indiacontact"] ?? '',
-        eduquali: json["eduquali"] ?? '',
-        designation: json["designation"] ?? '',
-        dojoin: json["dojoin"] ?? '',
-        totalexp: json["totalexp"] ?? '',
-        interest: json["interest"] ?? '',
-        regdate:
-            json["regdate"] != null ? DateTime.tryParse(json["regdate"]) : null,
-        photo: json["image"] ?? '',
-        finqid: json["finqid"] ?? '',
-        status: json["status"].toString() ,
-        createdAt: json["created_at"] != null
-            ? DateTime.tryParse(json["created_at"])
-            : null,
-        updatedAt: json["updated_at"] != null
-            ? DateTime.tryParse(json["updated_at"])
-            : null,
-
-            idcardExpiry: json['expiry_date'].toString(),
+  factory ProfileModal.fromJson(Map<String, dynamic> json) => ProfileModal(
+        id: json["id"],
+        user: User.fromJson(json["user"]),
+        firstname: json["firstname"],
+        lastname: json["lastname"],
+        email: json["email"],
+        gender: json["gender"],
+        dob: DateTime.parse(json["dob"]),
+        bloodGrp: json["blood_grp"],
+        eduquali: json["eduquali"],
+        organisation: json["organisation"],
+        workfacility: json["workfacility"],
+        designation: json["designation"],
+        dojoin: DateTime.parse(json["dojoin"]),
+        totalexp: json["totalexp"],
+        qphone1: json["qphone1"],
+        qphone2: json["qphone2"],
+        qid: json["qid"],
+        qchpnum: json["qchpnum"],
+        qchpexpry: DateTime.parse(json["qchpexpry"]),
+        addressInd: json["address_ind"],
+        indiacontact: json["indiacontact"],
+        interests: json["interests"],
+        image: json["image"],
+        memberId: json["member_id"],
+        status: json["status"],
+        isApproved: json["is_approved"],
+        approvalDate: DateTime.parse(json["approval_date"]),
+        createdAt: DateTime.parse(json["created_at"]),
+        expiredAt: DateTime.parse(json["expired_at"]),
       );
 
   Map<String, dynamic> toJson() => {
         "id": id,
-        "user_id": userId,
+        "user": user.toJson(),
         "firstname": firstname,
         "lastname": lastname,
-        "dob":
-            "${dob.year.toString().padLeft(4, '0')}-${dob.month.toString().padLeft(2, '0')}-${dob.day.toString().padLeft(2, '0')}",
         "email": email,
         "gender": gender,
+        "dob":
+            "${dob.year.toString().padLeft(4, '0')}-${dob.month.toString().padLeft(2, '0')}-${dob.day.toString().padLeft(2, '0')}",
         "blood_grp": bloodGrp,
-        "qid": qid,
-        "addressind": addressind,
+        "eduquali": eduquali,
         "organisation": organisation,
         "workfacility": workfacility,
+        "designation": designation,
+        "dojoin":
+            "${dojoin.year.toString().padLeft(4, '0')}-${dojoin.month.toString().padLeft(2, '0')}-${dojoin.day.toString().padLeft(2, '0')}",
+        "totalexp": totalexp,
         "qphone1": qphone1,
         "qphone2": qphone2,
+        "qid": qid,
         "qchpnum": qchpnum,
         "qchpexpry":
             "${qchpexpry.year.toString().padLeft(4, '0')}-${qchpexpry.month.toString().padLeft(2, '0')}-${qchpexpry.day.toString().padLeft(2, '0')}",
+        "address_ind": addressInd,
         "indiacontact": indiacontact,
-        "eduquali": eduquali,
-        "designation": designation,
-        "dojoin": dojoin,
-        "totalexp": totalexp,
-        "interest": interest,
-        "regdate": regdate.toIso8601String(),
-        "photo": photo,
-        "finqid": finqid,
+        "interests": interests,
+        "image": image,
+        "member_id": memberId,
         "status": status,
+        "is_approved": isApproved,
+        "approval_date": approvalDate.toIso8601String(),
         "created_at": createdAt.toIso8601String(),
-        "updated_at": updatedAt.toIso8601String(),
+        "expired_at": expiredAt.toIso8601String(),
+      };
+}
+
+class User {
+  int id;
+  String username;
+  String email;
+  String firstName;
+  String lastName;
+  bool isStaff;
+  bool isActive;
+
+  User({
+    required this.id,
+    required this.username,
+    required this.email,
+    required this.firstName,
+    required this.lastName,
+    required this.isStaff,
+    required this.isActive,
+  });
+
+  factory User.fromJson(Map<String, dynamic> json) => User(
+        id: json["id"],
+        username: json["username"],
+        email: json["email"],
+        firstName: json["first_name"],
+        lastName: json["last_name"],
+        isStaff: json["is_staff"],
+        isActive: json["is_active"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "username": username,
+        "email": email,
+        "first_name": firstName,
+        "last_name": lastName,
+        "is_staff": isStaff,
+        "is_active": isActive,
       };
 }
