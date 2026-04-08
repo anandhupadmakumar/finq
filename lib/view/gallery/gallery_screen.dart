@@ -89,10 +89,11 @@ class _GalleryScreenState extends State<GalleryScreen> {
                         children: [
                           ClipRRect(
                             child: CachedNetworkImage(
-                              imageUrl: media.url,
+                              imageUrl: media.mainPhoto.isNotEmpty ? media.mainPhoto : media.url,
                               fit: BoxFit.cover,
                               width: double.infinity,
                               height: double.infinity,
+                              errorWidget: (context, url, error) => const Icon(Icons.error),
                             ),
                           ),
                           if (media.isVideo)

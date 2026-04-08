@@ -84,12 +84,16 @@ class Result {
     };
 
     bool get isVideo {
-    final url = (videoUrl ?? mediaLink ?? mainPhoto).toString().toLowerCase();
-    return url.endsWith('.mp4') ||
-        url.endsWith('.mov') ||
-        url.endsWith('.avi') ||
-        url.endsWith('.mkv') ||
-        url.endsWith('.webm');
+    final urlStr = (videoUrl ?? mediaLink ?? mainPhoto).toString().toLowerCase();
+    
+    bool isYoutube = urlStr.contains('youtube.com') || urlStr.contains('youtu.be');
+
+    return isYoutube || 
+        urlStr.endsWith('.mp4') ||
+        urlStr.endsWith('.mov') ||
+        urlStr.endsWith('.avi') ||
+        urlStr.endsWith('.mkv') ||
+        urlStr.endsWith('.webm');
   }
 
   /// Get final media URL
