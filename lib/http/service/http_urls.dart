@@ -14,7 +14,7 @@ class HttpUrls {
 
   static String blogs = '/api/blogs/';
   static String news = '/api/news/';
-  static String logout = '/logout';
+  static String logout = '/api/member/signout/';
   static String contact = '/api/contact/';
   static String profile = '/api/member/profile/';
   static String about = '/api/about/';

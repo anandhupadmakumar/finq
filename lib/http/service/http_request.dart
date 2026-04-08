@@ -47,17 +47,20 @@ class HttpService {
       return response;
     } catch (e) {
       if (e is dio.DioException) {
+        print('┌─────────── DioException [POST] ───────────');
+        print('│ Type        : ${e.type}');
+        print('│ Status Code : ${e.response?.statusCode}');
+        print('│ Reason      : ${e.response?.statusMessage}');
+        print('│ Message     : ${e.message}');
+        print('│ Response    : ${e.response?.data}');
+        print('└───────────────────────────────────────────');
         if (e.response?.statusCode == 401 &&
             e.response?.data['detail'] == 'Invalid token.') {
           preferences.clear();
           Get.offAll(LoginScreen());
         }
-        print('DioExceptiona: ${e.response?.data['detail']}');
-        print('DioExceptionb: ${e.message}');
-        print('DioExceptionc: ${e.requestOptions}');
-        print('DioExceptiond: ${e.response?.statusCode}');
       } else {
-        print('Error: $e');
+        print('Error (non-Dio): $e');
       }
       rethrow;
     } finally {
@@ -99,17 +102,20 @@ class HttpService {
       return response;
     } catch (e) {
       if (e is dio.DioException) {
+        print('┌─────────── DioException [GET] ────────────');
+        print('│ Type        : ${e.type}');
+        print('│ Status Code : ${e.response?.statusCode}');
+        print('│ Reason      : ${e.response?.statusMessage}');
+        print('│ Message     : ${e.message}');
+        print('│ Response    : ${e.response?.data}');
+        print('└───────────────────────────────────────────');
         if (e.response?.statusCode == 401 &&
             e.response?.data['detail'] == 'Invalid token.') {
           preferences.clear();
           Get.offAll(LoginScreen());
         }
-        print('DioException: ${e.response?.data}');
-        print('DioException: ${e.message}');
-        print('DioException: ${e.requestOptions}');
-        print('DioException: ${e.response?.statusCode}');
       } else {
-        print('Error: $e');
+        print('Error (non-Dio): $e');
       }
       rethrow;
     } finally {
