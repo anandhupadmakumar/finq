@@ -1,6 +1,6 @@
 class HttpUrls {
   static String baseUrl = 'http://finq.stepzinvention.com';
-  // static String baseUrl = 'http://192.168.1.8:9000';
+  // static String baseUrl = 'http://192.168.1.4:8000';
 
   static String registration = '/registration';
   static String login = '/api/member/signin/';
